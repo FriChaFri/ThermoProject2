@@ -1,0 +1,82 @@
+WEBVTT
+
+1
+00:00:05.280 --> 00:00:06.860
+Max Hewes: Hello again.
+
+2
+00:00:07.460 --> 00:00:13.470
+Max Hewes: We are now going to talk about the AI documentation portion of Project 2.
+
+3
+00:00:16.320 --> 00:00:23.890
+Max Hewes: The AI documentation is a big part of our documentation process. It also…
+
+4
+00:00:24.010 --> 00:00:36.199
+Max Hewes: has a lot to do with systems comprehension, because we will be leveraging generative AI to build systems maps so that we can clearly explain complex
+
+5
+00:00:36.370 --> 00:00:39.749
+Max Hewes: Systems analysis processes.
+
+6
+00:00:41.030 --> 00:00:49.769
+Max Hewes: This is… the markdown formatted AI response template that everyone will be filling out.
+
+7
+00:00:50.350 --> 00:01:06.019
+Max Hewes: So, for each entry, you change the year, month, and day, and there are some prompts, and then for the prompts that you are putting into AI, you will put the model, and just…
+
+8
+00:01:06.020 --> 00:01:24.829
+Max Hewes: the prompt that you are using. We do not need the output, just the prompt that you are using. You will record each prompt. If you switch up your model, just note that, and then put the prompt. So, each entry can have many prompts and a single response. So, one single context declaration.
+
+9
+00:01:25.080 --> 00:01:43.879
+Max Hewes: as many prompts as you need, and then a summary. There will be one file for the whole project, so you will just copy and paste this whole entry beneath, and have a series of entries, but a single file for the entire project.
+
+10
+00:01:47.300 --> 00:01:56.819
+Max Hewes: I think that this will be easier than the way it was done before, and better, on the data processing side as well.
+
+11
+00:01:57.800 --> 00:02:04.990
+Max Hewes: This is what one of the example project, entries looks like in…
+
+12
+00:02:05.100 --> 00:02:09.520
+Max Hewes: published Markdown format that you can see on GitHub. So…
+
+13
+00:02:09.889 --> 00:02:18.630
+Max Hewes: It is not meant to be a long-winded or onerous process of filling these out. Just what you're trying to get.
+
+14
+00:02:18.760 --> 00:02:23.140
+Max Hewes: And what prompts you used, and then what you found from that process.
+
+15
+00:02:24.830 --> 00:02:26.749
+Max Hewes: Why are we doing this?
+
+16
+00:02:27.800 --> 00:02:46.459
+Max Hewes: There are a lot of reasons. We live in an interesting time, and no one is really sure what best practices are for generative AI, especially in fields like engineering. So, we are exploring that. We would really like to know how students are using AI.
+
+17
+00:02:46.480 --> 00:02:55.859
+Max Hewes: And also… The hope is that this will be a meaningful process that you can demonstrate
+
+18
+00:02:56.130 --> 00:03:00.010
+Max Hewes: To employers that you are competent, and…
+
+19
+00:03:00.120 --> 00:03:07.489
+Max Hewes: generally literate when it comes to ethical AI use for complex engineering tasks.
+
+20
+00:03:09.420 --> 00:03:14.069
+Max Hewes: It's going to be… An exciting time. Excellent. Thank you.
+

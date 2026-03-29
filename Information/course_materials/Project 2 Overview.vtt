@@ -1,0 +1,146 @@
+WEBVTT
+
+1
+00:00:03.460 --> 00:00:13.259
+Max Hewes: Hey everyone! I am here today to talk to you about Project 2, and give you a general overview of what we'll be doing for the rest of the semester.
+
+2
+00:00:16.430 --> 00:00:27.929
+Max Hewes: So, we have designed this project with these pillars in mind. We would like for each student team to be able to look at a topic that they are actually interested in.
+
+3
+00:00:28.360 --> 00:00:40.879
+Max Hewes: To demonstrate not only a competence in some of the novel technologies that we're looking at, like coding and AI use, but also in systems documentation and engineering thinking.
+
+4
+00:00:40.910 --> 00:00:49.169
+Max Hewes: Creating clear maps of how you made the design choices that you did and why.
+
+5
+00:00:50.850 --> 00:01:01.179
+Max Hewes: A big focus will be on these two, the documentation of the process and the systems comprehension-first method. So, we will be…
+
+6
+00:01:01.180 --> 00:01:11.920
+Max Hewes: introducing some concepts, like the AI response template that we did with the last project, and, really emphasizing system maps, which I will.
+
+7
+00:01:12.520 --> 00:01:16.189
+Max Hewes: talk about in future videos. And…
+
+8
+00:01:16.750 --> 00:01:22.789
+Max Hewes: A last pillar is iteration. We need to think about engineering as an ongoing process.
+
+9
+00:01:23.500 --> 00:01:33.169
+Max Hewes: Within the sessions, you might be making version 1, version 2, version 3, rough drafts of things, but also, outside of that.
+
+10
+00:01:33.510 --> 00:01:47.720
+Max Hewes: It is good to think about your work as something that might be handed off to someone else. Are you documenting your process and making the systems comprehensible enough that someone else could continue the iterative process?
+
+11
+00:01:48.170 --> 00:01:58.950
+Max Hewes: If the answer is no, then it's worth thinking about what that means for your ability to meaningfully participate in a team of engineers.
+
+12
+00:02:01.350 --> 00:02:13.789
+Max Hewes: So, this is directly from the project document. What I want to highlight here, and thus have done so, is that we will be applying thermal fluid sciences to real-world problems.
+
+13
+00:02:13.940 --> 00:02:27.250
+Max Hewes: And those problems are meant to be open, and for you and your team to decide. You will be responsible for producing a technical report on your design.
+
+14
+00:02:29.380 --> 00:02:44.469
+Max Hewes: This is my system map summary of the systems that are, kind of bounding the design space. So, if you look at the project document, you will see that there are 3, micro-projects.
+
+15
+00:02:44.830 --> 00:02:49.950
+Max Hewes: Hydrothermal carbonization, power cycle comparison, and wastewater treatment and cogeneration.
+
+16
+00:02:50.390 --> 00:03:01.490
+Max Hewes: When you look at the project document, you will see that there are, questions to answer here, and some pretty well-laid out guidelines if you're really not sure what to do.
+
+17
+00:03:01.490 --> 00:03:10.729
+Max Hewes: But when I get to the video on my example project, you'll see that you can also take these and really go any direction that is interesting to you with them.
+
+18
+00:03:12.920 --> 00:03:23.509
+Max Hewes: When will we be doing this? After spring break, we will have, on Tuesday, a quiz, and then we will go directly into the series of workshops.
+
+19
+00:03:23.860 --> 00:03:33.180
+Max Hewes: After the workshops will be presentations. So, there will be a lot of in-class time to work on this, but I do want to say that, having just finished
+
+20
+00:03:33.560 --> 00:03:46.470
+Max Hewes: this project myself, and recorded the time. It was just over 22 hours for me to produce, a meaningful output. And…
+
+21
+00:03:46.750 --> 00:03:50.569
+Max Hewes: We will have a lot of class and time, but it should be…
+
+22
+00:03:51.530 --> 00:03:53.799
+Max Hewes: Something that is being worked on.
+
+23
+00:03:54.050 --> 00:04:00.990
+Max Hewes: Outside of class to produce a high-quality, analysis and Report.
+
+24
+00:04:04.910 --> 00:04:10.830
+Max Hewes: what is success here? This is the rubric, from the project document.
+
+25
+00:04:12.080 --> 00:04:30.879
+Max Hewes: You will notice that 10% of the grade is the AI use documentation. This will be due with the PDF. I will not be, providing an opportunity to turn this in after. When you turn in your report, you need to also turn in the Markdown formatted template that is provided with all of your prompts.
+
+26
+00:04:31.100 --> 00:04:48.240
+Max Hewes: This is going to be a little harsher, and we're going to talk about this, but it's very crucial that we get in the habit of practicing this. I think it's a very good thing to take with you into the future and offer as a meaningful way to
+
+27
+00:04:48.710 --> 00:04:51.170
+Max Hewes: ethically engage with generative AI.
+
+28
+00:04:52.110 --> 00:04:56.699
+Max Hewes: The rest of this should be pretty clear. We can talk about
+
+29
+00:04:57.970 --> 00:05:04.600
+Max Hewes: how I came up with the template for my report, but…
+
+30
+00:05:05.000 --> 00:05:13.729
+Max Hewes: These should be easy to find and define in your report. There should be no question about
+
+31
+00:05:14.060 --> 00:05:20.160
+Max Hewes: how these are being handled, and where I can find them as the person.
+
+32
+00:05:21.160 --> 00:05:22.640
+Max Hewes: Reading your report.
+
+33
+00:05:27.560 --> 00:05:31.900
+Max Hewes: So… In summation, we have a rubric.
+
+34
+00:05:32.240 --> 00:05:40.520
+Max Hewes: we have these pillars guiding this. These two things should be, I think, conceptually helpful to understand what is the motivation here and what are the outcomes.
+
+35
+00:05:40.710 --> 00:05:48.979
+Max Hewes: And I hope that we can all really enjoy the act of creatively engineering here.
+
+36
+00:05:49.110 --> 00:05:51.840
+Max Hewes: Thank you for listening.
+

@@ -1,0 +1,218 @@
+WEBVTT
+
+1
+00:00:02.860 --> 00:00:10.390
+Max Hewes: Hello, everyone! I am going to talk today a little bit about the
+
+2
+00:00:10.910 --> 00:00:16.749
+Max Hewes: project that I have done to demonstrate what I had in mind with Project 2.
+
+3
+00:00:17.160 --> 00:00:32.609
+Max Hewes: I was looking specifically at hydrothermal carbonization, and I am also very interested in disaster relief, waste management, and airships. So I combined those three things and, took some time to explore them.
+
+4
+00:00:35.750 --> 00:00:50.630
+Max Hewes: My project idea is a company that provides services for disaster relief. I wanted a modular system that could be delivered by airship, and I chose HTC hydrothermal Carbonization as the technology I would like to build that around.
+
+5
+00:00:51.650 --> 00:00:53.800
+Max Hewes: Why is this irrelevant?
+
+6
+00:00:54.170 --> 00:01:06.490
+Max Hewes: Topic? Well, with natural disasters, it is often very difficult to get relief services in. The roads are gone, there are no airstrips, etc, etc.
+
+7
+00:01:06.630 --> 00:01:13.240
+Max Hewes: Airships are a very… Convenient.
+
+8
+00:01:13.910 --> 00:01:20.210
+Max Hewes: transport medium in that sense, because they do not need airstrips or roads.
+
+9
+00:01:21.170 --> 00:01:39.520
+Max Hewes: And waste management is very important. You can see here, after Hurricane Katrina, there was a massive amount of biomass that needed to be dealt with, and the fastest way to deal with things in the current system is often not the most efficient.
+
+10
+00:01:39.960 --> 00:01:44.119
+Max Hewes: So, I was hoping to… Respond to that.
+
+11
+00:01:44.720 --> 00:02:00.610
+Max Hewes: my analysis started with just deciding specifically down which rabbit hole I would borrow, and I wanted to look at energy accounting, so I thought about what that would mean for this system.
+
+12
+00:02:00.630 --> 00:02:08.229
+Max Hewes: I wanted to have my HTC reactors generate enough energy that they would be able to power their own operations.
+
+13
+00:02:08.500 --> 00:02:13.240
+Max Hewes: this is the basic energy balance that I came up with. You have…
+
+14
+00:02:13.500 --> 00:02:22.120
+Max Hewes: An energy reactor, and then the energy required for processing, and and running auxiliary equipment.
+
+15
+00:02:22.560 --> 00:02:31.530
+Max Hewes: I looked at these three topics as potential pathways to explore, and decided on throughput versus thermal mass.
+
+16
+00:02:34.740 --> 00:02:43.380
+Max Hewes: As far as mapping the analysis, I first started with logistics, and I built this map to explain to myself, sort of.
+
+17
+00:02:43.860 --> 00:02:47.220
+Max Hewes: What are my governing equations? Well, I need…
+
+18
+00:02:47.500 --> 00:02:55.259
+Max Hewes: the mass of my system to be less than the payload of my airships, and then I explored exactly how I would analyze that.
+
+19
+00:02:56.750 --> 00:03:09.749
+Max Hewes: I wanted to analyze the heat transfer. My governing equations here are based on, essentially, just an energy balance and an efficiency term that
+
+20
+00:03:10.060 --> 00:03:20.289
+Max Hewes: This effectiveness comes from being able to use, heat to offset the preheat demands via heat exchanger.
+
+21
+00:03:23.190 --> 00:03:32.680
+Max Hewes: The fluid mechanics comes down to an analysis of the pump, whose governing equation is the work of the pump, which is a function of the
+
+22
+00:03:32.750 --> 00:03:43.940
+Max Hewes: slurry material, the feedstock, the efficiency, and the densities. I have my assumptions labeled. This is a,
+
+23
+00:03:45.230 --> 00:04:01.409
+Max Hewes: a pretty big and complicated thing to meaningfully get into, and I, in fact, did not get into it in my analysis, but I do have here the conceptual map from a continued analysis so that I could incorporate this into my results.
+
+24
+00:04:02.620 --> 00:04:20.330
+Max Hewes: The constraints of the system, I built into these different categories, and there are quite a few of them. The key ones for my analysis was this energy sufficiency term. I wanted to note that disaster waste is heterogeneous and unpredictable.
+
+25
+00:04:20.329 --> 00:04:24.210
+Max Hewes: Which can make modeling it very difficult.
+
+26
+00:04:24.230 --> 00:04:36.070
+Max Hewes: And also that in this deployment environment, the high pressures of HTC are a real hazard, and so there is a,
+
+27
+00:04:36.680 --> 00:04:42.700
+Max Hewes: A meaningful amount of analysis that needs to be done around safety.
+
+28
+00:04:44.880 --> 00:05:01.180
+Max Hewes: the design modules are looking at how exactly I will computationally look at this, so I just went through and figured out what my primary equations would be, what my inputs and outputs for the modules would be, and then that allowed me to tie modules together, so…
+
+29
+00:05:01.670 --> 00:05:04.530
+Max Hewes: I start with just looking at the payload, what is…
+
+30
+00:05:04.660 --> 00:05:12.129
+Max Hewes: what are… what are airships capable of carrying, and how will I figure out what it is that I am…
+
+31
+00:05:12.540 --> 00:05:16.810
+Max Hewes: asking them to carry. I have this hydrogen offtake…
+
+32
+00:05:17.070 --> 00:05:24.689
+Max Hewes: Analysis, which I'm very interested in, using hydrogen as the fuel source, because hydrogen is also the lifting gas.
+
+33
+00:05:25.010 --> 00:05:38.889
+Max Hewes: So it seems like a cool overlap. It's not in the analysis, but these… these modules don't need to be exactly what you do. This is a map of the system and can be a little…
+
+34
+00:05:39.060 --> 00:05:50.239
+Max Hewes: beyond the scope of your actual analysis. Because once you've modeled it down and have your system defined, it's very easy to go back in and continue to add. I have my reactor thermal balance.
+
+35
+00:05:50.820 --> 00:05:53.640
+Max Hewes: As well, for my second module.
+
+36
+00:05:53.750 --> 00:06:06.599
+Max Hewes: And the modules continue. I have my pressure vessel analysis, where I am able to figure out exactly, based on my pressure term.
+
+37
+00:06:06.820 --> 00:06:11.670
+Max Hewes: How heavy these reaction vessels will need to be.
+
+38
+00:06:13.850 --> 00:06:32.910
+Max Hewes: Two modules that did not get used in my actual analysis are the heat exchanger efficiency and my self-sufficiency integration. I found that I was able to create a comparison surface that was adequate for my immediate analysis, and have notes that these would be excellent things to continue on with.
+
+39
+00:06:34.240 --> 00:06:51.260
+Max Hewes: The pseudocode of the project links those analyses… the analyses packages together. These, within the bounded lines here, this is what I actually ended up doing. These, I ran out of time to implement.
+
+40
+00:06:52.450 --> 00:07:06.199
+Max Hewes: So you can see here that I start with a free module whose outputs then feed the rest, so that I can eventually get to the output for my analysis.
+
+41
+00:07:06.550 --> 00:07:07.420
+Max Hewes: Which…
+
+42
+00:07:07.750 --> 00:07:25.709
+Max Hewes: It looks like this. I figured out where, in this very assumption-laden analysis the tipping point is, where I am no longer, net energy positive as a function of the, moisture fraction of my feedstock.
+
+43
+00:07:25.710 --> 00:07:29.669
+Max Hewes: And so, I did that for municipal food waste and sewage sludge.
+
+44
+00:07:30.070 --> 00:07:32.409
+Max Hewes: And so you can see they have slightly different,
+
+45
+00:07:32.430 --> 00:07:52.159
+Max Hewes: slightly different tipping points in terms of moisture content, and then I also have reaction times. So, 1 hour, 2 hour, and 4 hour reaction times with a labeled mass flow rate, as a function of those reaction times.
+
+46
+00:07:53.140 --> 00:08:02.679
+Max Hewes: And these show the total fleet throughput as a function of the vessel radius.
+
+47
+00:08:02.860 --> 00:08:09.260
+Max Hewes: And What is shown here is that the smallest radius.
+
+48
+00:08:09.840 --> 00:08:15.829
+Max Hewes: will produce the highest
+
+49
+00:08:16.030 --> 00:08:22.899
+Max Hewes: throughput for each of these, and the total highest is also at the lowest temperature.
+
+50
+00:08:23.080 --> 00:08:34.240
+Max Hewes: And so this… there's a lot to unpack here, and it could help, understand what sort of deployment package might be best suited for a specific
+
+51
+00:08:34.419 --> 00:08:35.559
+Max Hewes: response.
+
+52
+00:08:38.120 --> 00:08:47.370
+Max Hewes: This is the entirety of my analysis, and… when…
+
+53
+00:08:48.110 --> 00:09:03.870
+Max Hewes: each of the student groups presents on their work. It will also include, some sort of summary of Project 1, and linking between the two, thought processes, workflows, etc.
+
+54
+00:09:04.170 --> 00:09:12.130
+Max Hewes: But this is how I… understood this project, and engaged with it. I hope that's helpful.
+

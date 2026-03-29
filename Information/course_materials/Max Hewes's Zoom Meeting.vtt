@@ -1,0 +1,466 @@
+WEBVTT
+
+1
+00:00:03.060 --> 00:00:04.650
+Max Hewes: Hey, everyone!
+
+2
+00:00:04.920 --> 00:00:20.309
+Max Hewes: I just wanted to make a bonus video that will not be required, but hopefully this will be helpful. I'm just gonna talk about my workflow for Project 2, and how I thought about it, and…
+
+3
+00:00:20.340 --> 00:00:32.809
+Max Hewes: Hopefully inspire you to explore some of the open source tools that exist in the world for you to, create more comprehensible
+
+4
+00:00:32.970 --> 00:00:39.339
+Max Hewes: engineering processes. Okay, so let's dive on in. This is one of my favorite…
+
+5
+00:00:40.090 --> 00:00:48.190
+Max Hewes: tools, it's called draw.io, and it is a free, I guess…
+
+6
+00:00:48.560 --> 00:01:02.780
+Max Hewes: software online that saves to your Google Drive, and it's really nice for creating, graphs. You can make layers and things. It has, I'm sure, so much more functionality than I'm aware of.
+
+7
+00:01:02.780 --> 00:01:15.799
+Max Hewes: But what I like to use it for is making system maps. So, when I started the project, I went to the project document, and I wrote out these, I just copied and pasted these objectives that seemed pertinent to me.
+
+8
+00:01:16.030 --> 00:01:31.609
+Max Hewes: I looked at these, and then I made my own little project idea, and I worked through very basically giving myself some sort of direction for this analysis. Once I had this, then I started in on a concept map.
+
+9
+00:01:31.920 --> 00:01:40.249
+Max Hewes: So, I decided that energy accounting would be sort of the driving analysis framework for me.
+
+10
+00:01:40.370 --> 00:01:51.150
+Max Hewes: I looked at and defined a process path, what actually is hydrothermal carbonization, what does all that mean, and what aspects will I focus on?
+
+11
+00:01:51.430 --> 00:02:06.810
+Max Hewes: How will I research this? What do I want to think about as I am trying to find, resources? I've found new AI augmented research tools, which I put here and sort of explain to myself.
+
+12
+00:02:06.990 --> 00:02:17.109
+Max Hewes: I explored what a specification table might mean for this project, what I am trying to hold myself accountable to in terms of
+
+13
+00:02:17.480 --> 00:02:20.090
+Max Hewes: And, metrics?
+
+14
+00:02:20.270 --> 00:02:23.639
+Max Hewes: And as I was looking at research, I also
+
+15
+00:02:23.960 --> 00:02:38.319
+Max Hewes: was able to figure out what are some crucial metrics that I will need, where will I get those. So it's just a nice place, because I did this a while ago, and I don't really remember specifically what I was thinking, or…
+
+16
+00:02:38.320 --> 00:02:44.089
+Max Hewes: you know, exactly what was, driving me at that time, but when I look at this, it's…
+
+17
+00:02:44.320 --> 00:02:54.730
+Max Hewes: pretty clear to me how I was thinking about it, and I can also now look at this. If I was going to do a similar project, I have a lot of this foundational work done.
+
+18
+00:02:55.020 --> 00:03:04.640
+Max Hewes: So, with my concept map a little more complete, I went to my analysis map. This is where I started to map out, actually.
+
+19
+00:03:06.490 --> 00:03:18.930
+Max Hewes: explicitly stating the equations that I would use, what I would need to fill in those equations, what assumptions would be crucial to make these, possible for me, and…
+
+20
+00:03:19.060 --> 00:03:20.340
+Max Hewes: sort of…
+
+21
+00:03:20.550 --> 00:03:32.060
+Max Hewes: what, at a very high level, is going to be analyzed. So I started here, I knew that I was looking at energy self-sufficiency, and then I was able to, from there.
+
+22
+00:03:32.250 --> 00:03:39.640
+Max Hewes: map out, sort of, what I was going to do with that, and then I took each of these and applied them
+
+23
+00:03:40.160 --> 00:03:42.310
+Max Hewes: To these more complex
+
+24
+00:03:42.590 --> 00:03:56.019
+Max Hewes: blocks. So, it was just a matter of defining what the high level was, and then once I had that, I have all these, and so it was just going through and making sure that I had a clear way forward with all of my analysis.
+
+25
+00:03:56.460 --> 00:04:13.749
+Max Hewes: Then I began system mapping, so I looked at what would be the constraints of my system, and I have all of these things written down, and a lot of them don't really come into play with the very basic analysis I'm doing now, but if I was actually going to try to push this into some sort of
+
+26
+00:04:13.810 --> 00:04:19.780
+Max Hewes: production, these would all, I think, be pertinent to consider.
+
+27
+00:04:20.050 --> 00:04:27.300
+Max Hewes: I then took my analysis modules and started to figure out how they would fit into
+
+28
+00:04:27.480 --> 00:04:43.089
+Max Hewes: potential computational modules, and how those might fit together, what my inputs and outputs are, what my assumptions are, so it's… there's a lot of overlap. I take this, and then I use these things directly to build these, that is…
+
+29
+00:04:43.160 --> 00:04:51.620
+Max Hewes: These are very similar, there's a lot of… this is just direct repetition, but it's stated in a slightly different way, and sometimes that's helpful to kind of…
+
+30
+00:04:51.990 --> 00:04:55.600
+Max Hewes: be able to bridge gaps between application.
+
+31
+00:04:56.300 --> 00:05:00.119
+Max Hewes: And you will see that… Going from here…
+
+32
+00:05:00.170 --> 00:05:21.229
+Max Hewes: to here, to the pseudocode, is also very similar, because now, in my pseudocode, I'm going through and writing things out, and trying to figure out how they will actually tie into each other. I had an idea for inner and outer loops, I've… I went through some iterations that were more complex. I ended up settling on a pretty straightforward method.
+
+33
+00:05:21.230 --> 00:05:24.329
+Max Hewes: Where I would just have a…
+
+34
+00:05:24.520 --> 00:05:31.509
+Max Hewes: Pretty linear flow of metrics that would generate my, desired graph.
+
+35
+00:05:31.980 --> 00:05:43.260
+Max Hewes: So, this is using DrawIO, which I find very helpful, and it's also very nice because as I was going through and recording all these, these things can all become,
+
+36
+00:05:43.610 --> 00:05:57.489
+Max Hewes: they can go into your report, they can go into your presentation. You have generated a lot of your final products by virtue of just very carefully documenting the process of doing the research. So…
+
+37
+00:05:57.680 --> 00:06:04.180
+Max Hewes: I found that of the 20 plus, I think it was 22 point-something hours I spent on this project.
+
+38
+00:06:04.540 --> 00:06:13.340
+Max Hewes: Almost all of that went to… designing the…
+
+39
+00:06:14.100 --> 00:06:22.170
+Max Hewes: The layout of these things, and then the actual,
+
+40
+00:06:22.650 --> 00:06:34.000
+Max Hewes: analysis, where I generated results and made my code, and… Entirely produced a report took
+
+41
+00:06:34.890 --> 00:06:39.940
+Max Hewes: Roughly 3 hours to do all of the… Deliverables.
+
+42
+00:06:40.020 --> 00:06:52.909
+Max Hewes: So, by virtue of having spent a lot of time at the front end really carefully documenting everything, not only do I have a system that another engineer could come in and look at, see my thought process, do
+
+43
+00:06:52.910 --> 00:07:06.370
+Max Hewes: add to, iterate on. I also am similarly, myself, able to look at it now and see my thought process, and when it came time to write the report, it was very quick because I have a wealth of
+
+44
+00:07:06.650 --> 00:07:10.869
+Max Hewes: Contextually relevant material to pull from.
+
+45
+00:07:12.710 --> 00:07:26.260
+Max Hewes: I'd like to show you as well, another resource that we've talked about in class a little bit. I think some people said that they had used it. It is called Miro, which is another,
+
+46
+00:07:26.260 --> 00:07:35.350
+Max Hewes: It's not quite like Draw.io, which is an actual open source software, it is… it just does happen to have a free,
+
+47
+00:07:35.380 --> 00:07:40.020
+Max Hewes: account you can use, and they are pretty helpful, so…
+
+48
+00:07:40.350 --> 00:07:44.370
+Max Hewes: you can see here, that I have…
+
+49
+00:07:45.450 --> 00:07:51.979
+Max Hewes: the pillars, I developed these here, I went through how will I actually do my,
+
+50
+00:07:52.260 --> 00:08:03.289
+Max Hewes: process of doing this project as a student, and then I also documented, sort of, what are the big ideas that I think are really important about this project, and then this is…
+
+51
+00:08:03.670 --> 00:08:11.790
+Max Hewes: I did this project in 5 sessions. I built myself sort of a very rough Gantt chart, and
+
+52
+00:08:12.130 --> 00:08:29.840
+Max Hewes: Session 1, Session 2, Session 3, I spent a lot of time on, and then Session 4 and 5 were pretty big steps. I was able to get a lot of done in not very much time, because I had put a lot of time into really making sure that these foundations were very strong.
+
+53
+00:08:30.250 --> 00:08:41.339
+Max Hewes: So, the last thing that I would like to talk about is my Codespace. This is something I'm really excited about.
+
+54
+00:08:41.460 --> 00:08:53.659
+Max Hewes: the… documentation… structure here is inspired by an organization called OpenScapes, which is developing
+
+55
+00:08:54.910 --> 00:09:03.340
+Max Hewes: open source technology for research, and they have a lot to say about making research more
+
+56
+00:09:03.560 --> 00:09:08.220
+Max Hewes: Comprehensible, repeatable, and enjoyable.
+
+57
+00:09:08.630 --> 00:09:12.850
+Max Hewes: I would recommend looking at OpenScapes if you're interested in
+
+58
+00:09:13.120 --> 00:09:31.399
+Max Hewes: open research and science, but what I did is, built this entire project log, based on their… based on their philosophy. And so, the project log is pretty straightforward. So, this is my entire project directory.
+
+59
+00:09:31.530 --> 00:09:49.970
+Max Hewes: The license is just a GitHub artifact. The rebeat, similarly, is for GitHub. So, if you aren't going to place it to GitHub, you wouldn't need either of those, so you would have meta and your project log. The meta is just a reflection, so when I finished this, I wrote this,
+
+60
+00:09:51.070 --> 00:09:57.440
+Max Hewes: And effectively, yeah, so I finished the project, and I noticed that I…
+
+61
+00:09:57.600 --> 00:10:12.490
+Max Hewes: spent a lot more time on the systems mapping than I did coding or even really working with AI. I just spent a lot of time really defining what my ideas were and honing these things, and that was incredibly helpful.
+
+62
+00:10:13.650 --> 00:10:23.930
+Max Hewes: In the project log, This has artifacts, so these are, say… otogenous
+
+63
+00:10:24.430 --> 00:10:40.079
+Max Hewes: pressure notes. So, what is autogenous pressure? It's self-pressurization in a container, so these are… these are things that I just found from Googling, looking at whatever I can… I came up upon a term I wasn't 100% sure how to define, and…
+
+64
+00:10:40.120 --> 00:10:46.160
+Max Hewes: I took a couple minutes while I was in this process and wrote down a bunch of notes to myself.
+
+65
+00:10:46.550 --> 00:10:49.459
+Max Hewes: And got some,
+
+66
+00:10:50.340 --> 00:10:55.289
+Max Hewes: basic metrics that would be helpful for my actual analysis, and then just put them here. So now…
+
+67
+00:10:55.660 --> 00:11:02.940
+Max Hewes: these exist in my… in my world of information, and I can come back and,
+
+68
+00:11:03.470 --> 00:11:12.999
+Max Hewes: I can come back and look at these, and I also could train my own Edge LLM on all of the work that I do, which I think is a real thing that's coming.
+
+69
+00:11:13.430 --> 00:11:16.269
+Max Hewes: So, these are just…
+
+70
+00:11:16.740 --> 00:11:28.279
+Max Hewes: artifacts of my research process. These are things that, are helpful for the analysis and also helpful for my comprehension. I have things… the system context
+
+71
+00:11:28.410 --> 00:11:39.869
+Max Hewes: Files were generated… with, the process of trying to define this in my model, so…
+
+72
+00:11:40.070 --> 00:11:48.710
+Max Hewes: actually using AI and talking about it, and then just asking it, hey, generate a context file so that I can feed this to the model in future chats.
+
+73
+00:11:48.990 --> 00:12:04.309
+Max Hewes: So I have version 1 and 2 as I started to hone down, I have specification tables, and none of these took a lot of time, it's just sort of in the process of doing this work, I came up with these things and just copied them here. So artifacts…
+
+74
+00:12:04.510 --> 00:12:08.480
+Max Hewes: That's how I'm using that. My completed logs, these are…
+
+75
+00:12:08.650 --> 00:12:26.579
+Max Hewes: For the students in ME401, effectively, the intended path and session log are combined, so there would only be half as many of these, but for each session, I started, and I wrote my intended path, how long do I think it's gonna take, what am I doing here, and then at the end,
+
+76
+00:12:26.650 --> 00:12:41.899
+Max Hewes: I would just compare them, and figure out, just write myself a couple notes, and now I know how long it took me, and what I did on what day, and that ends up, I think, being meaningful. That's meaningful data to have about your process.
+
+77
+00:12:42.430 --> 00:12:46.780
+Max Hewes: Python scripts, these are just the outcome of…
+
+78
+00:12:46.930 --> 00:12:50.170
+Max Hewes: doing this work, and then having AI generate
+
+79
+00:12:50.270 --> 00:13:00.449
+Max Hewes: very specific Python scripts for me. Because of the amount of front-end work I did, these were actually all generated in a single shot. I…
+
+80
+00:13:00.960 --> 00:13:08.039
+Max Hewes: Created a very complex, file? I think I have it… in here.
+
+81
+00:13:12.000 --> 00:13:21.169
+Max Hewes: So I went through, and I made a very complex file that explains what each module should do, and exactly
+
+82
+00:13:21.310 --> 00:13:29.560
+Max Hewes: what the inputs and outputs are. I had spent so much time developing all this that when it came time to actually code this, I pretty much just…
+
+83
+00:13:29.700 --> 00:13:46.490
+Max Hewes: made a… made a context file, added it in, and then was able to get these complete modules. It took me less than an hour to have AI code me up a working set of Python scripts that delivered me all of the figures I needed for my report.
+
+84
+00:13:47.330 --> 00:13:55.180
+Max Hewes: Templates is just where the empty, templates live, because I need these fresh ones to generate each day's.
+
+85
+00:13:55.630 --> 00:13:59.029
+Max Hewes: This AI prompts log is…
+
+86
+00:13:59.210 --> 00:14:03.459
+Max Hewes: The… for the entire… you can see here how…
+
+87
+00:14:03.780 --> 00:14:15.619
+Max Hewes: long it is, and that is because it contains my prompts for every single prompt that I used for this entire project, so you can look at it, and between each
+
+88
+00:14:15.730 --> 00:14:19.660
+Max Hewes: each prompt, some of them are pretty long, and then I have a short reflection on them.
+
+89
+00:14:19.880 --> 00:14:37.889
+Max Hewes: And in the example file on GitHub, you can also see that it… the process is developing here. I have a prompt, and then I have these two little bars, and then another prompt, and then two little bars, and then another prompt, and then… as we get farther down, I realize, like, oh, maybe I should make it easier to see those…
+
+90
+00:14:37.950 --> 00:14:55.740
+Max Hewes: Oh, maybe I should have this thing that explains what model I'm using. Here I'm using Elicit, which is a research model. Here I'm using Cloud Sonnet 4.6. So I was iterating and refining this process as I was doing it, which was fun and helpful.
+
+91
+00:14:56.060 --> 00:15:00.830
+Max Hewes: But you can see, and this is all on GitHub, so if you would like to see exactly
+
+92
+00:15:00.990 --> 00:15:09.329
+Max Hewes: what I put into how I'm thinking about using these models. Am I being ethical? I'd be very interested, to hear your opinions.
+
+93
+00:15:09.630 --> 00:15:16.790
+Max Hewes: And this intent.txt was just a way for me to keep track
+
+94
+00:15:16.790 --> 00:15:33.689
+Max Hewes: each session, okay, it's 1 o'clock, this is what I'm gonna do, it's 1.39, this is what I'm doing, and just sort of keep… and that made doing the beginning… the… the intended path and session log. I could compare this very easily, because I had recorded, okay, you know, this is sort of…
+
+95
+00:15:33.820 --> 00:15:45.380
+Max Hewes: how long it took me to do each thing, and again, it's all just data, so now I can… I can look at a similar thing if I'm doing another project, and I can guess, you know, how long is that going to take me. And another nice thing about
+
+96
+00:15:45.720 --> 00:15:49.750
+Max Hewes: using .txt files and things, is they have all of these…
+
+97
+00:15:49.900 --> 00:15:57.659
+Max Hewes: in VS Code, there's a lot of ways to make these things pretty clean, and similarly for this, for the,
+
+98
+00:15:57.770 --> 00:16:02.360
+Max Hewes: for the Markdown files, I can close…
+
+99
+00:16:02.570 --> 00:16:07.779
+Max Hewes: you can close these based on entry. I think I opened that one, that's what I had in there.
+
+100
+00:16:07.940 --> 00:16:12.050
+Max Hewes: And… It's…
+
+101
+00:16:12.610 --> 00:16:18.889
+Max Hewes: Yeah, it's just convenient, you know, you can… there's a lot of little things here that make working in these spaces,
+
+102
+00:16:19.000 --> 00:16:24.799
+Max Hewes: pretty manageable, because then when you're working in this file, it's not such a gigantic
+
+103
+00:16:25.080 --> 00:16:34.359
+Max Hewes: log, you can… you can sort of close everything up and have it be easy, human-readable, I like to say, and
+
+104
+00:16:34.580 --> 00:16:47.689
+Max Hewes: Yeah, it just makes the whole process a lot easier, so that gigantic file is now compressed into this, and I can say, oh, I really only want to look at the second log from the 16th. Okay, I'm beginning code generation.
+
+105
+00:16:47.810 --> 00:16:51.169
+Max Hewes: I'm gonna do this, and
+
+106
+00:16:51.960 --> 00:17:00.830
+Max Hewes: Look, it produced high-quality outputs and, made very good scripts. Excellent. Okay, I can… I now remember that process. Anyway…
+
+107
+00:17:01.520 --> 00:17:13.030
+Max Hewes: That is how I set up MySpace. You don't have to do it this way, you will have to turn in a promptlog.md, and
+
+108
+00:17:13.560 --> 00:17:21.720
+Max Hewes: and a report, but I think that this is a valuable way to set up
+
+109
+00:17:22.520 --> 00:17:34.649
+Max Hewes: Engineering systems, the meta system, the system within which you will design other systems, because it's reproducible, and it will help you in the future remember exactly why you made each decision.
+
+110
+00:17:34.870 --> 00:17:39.759
+Max Hewes: And I think this type of practice is the sort of thing that if you cut
+
+111
+00:17:39.810 --> 00:17:50.629
+Max Hewes: come into a job and have this mindset, you will immediately be recognized as somebody who is capable of doing
+
+112
+00:17:50.630 --> 00:18:05.440
+Max Hewes: novel and interesting things, hopefully. And similarly, if you do take the time to upload something like this to GitHub, and you have a series of self-driven projects where you're exploring what you're interested in, and they're very clean like this, and…
+
+113
+00:18:05.440 --> 00:18:17.829
+Max Hewes: a prospective employer can look at your logs and see your thought process. That says a lot about you and is a really cool resource to be able to point people to.
+
+114
+00:18:18.100 --> 00:18:23.410
+Max Hewes: So… I guess what I'm trying to say is there's a lot of ways to do this, and…
+
+115
+00:18:23.770 --> 00:18:41.989
+Max Hewes: we are taking the time to really think about this, because we want to set you up as students for success. So, thank you for taking the time to, hear me out about all this, and if you would ever like to chat about it, or you have thoughts, recommendations, questions.
+
+116
+00:18:42.040 --> 00:18:45.650
+Max Hewes: please, by all means, do reach out. Thanks!
+

@@ -1,0 +1,24 @@
+# Information
+
+This directory holds reference material rather than active project outputs.
+
+## Contents
+
+### `course_materials/`
+
+Provided class-facing resources:
+
+- Project 2 overview video and transcript
+- AI documentation video and transcript
+- workshop session logs video and transcript
+- example project explanation video and transcript
+- bonus workflow Zoom video and transcript
+- Project 2 assignment documents and planning documents
+
+### `reference_examples/`
+
+Reference repositories and example structures supplied for guidance.
+
+The main item here is:
+
+- `ME-401-project2-example/` - the instructor's example repository
