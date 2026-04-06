@@ -1,0 +1,26 @@
+Project 2 Planning
+
+I am completing Project C, which is the thermodynamic cycle comparison project. I am working alone, and my topic is comparing the Otto, Diesel, Brayton, and Rankine cycles for a cargo/delivery drone application.
+
+My goal is to finish the project by April 19, 2026. By that date, I will complete a technical report that compares the four cycles using a simple ideal-cycle analysis and a short discussion of practical drone constraints like weight, efficiency, and overall usefulness. I will know I completed the goal if I have a finished report with an introduction, methods, results, discussion, conclusion, 2 to 3 figures or plots, and the required AI documentation.
+
+Steps, Time Estimates, and Deadlines
+
+1. Background research on cargo drones and the four thermodynamic cycles - 2 hours - Due April 2
+2. Define assumptions and comparison criteria for the analysis - 1 hour - Due April 4
+3. Complete ideal-cycle calculations and compare the four cycles - 3 hours - Due April 9
+4. Make 2 to 3 figures or plots for the report - 2 hours - Due April 12
+5. Write the first full report draft in Overleaf - 3 hours - Due April 16
+6. Revise the report, finalize the recommendation, and check the rubric - 2 hours - Due April 18
+7. Submit the final report, AI log, and calendar proof - 1 hour - Due April 19
+
+Possible Challenges and Mitigation Strategies
+
+1. Limited time each week
+I will avoid falling behind by breaking the project into small steps with clear due dates.
+
+2. Making the project more complicated than it needs to be
+I will keep the analysis focused on ideal-cycle comparison and only add a short practical discussion.
+
+3. Not knowing which cycle is best at first
+I will compare the cycles using simple criteria like efficiency, weight/practicality, and fit for a cargo drone application.

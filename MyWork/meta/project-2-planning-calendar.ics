@@ -1,0 +1,55 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//OpenAI Codex//ThermoProject2 Planning//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:project2-planning-1@thermoproject2
+DTSTAMP:20260330T000012Z
+DTSTART;VALUE=DATE:20260402
+DTEND;VALUE=DATE:20260403
+SUMMARY:Project 2: Background research on cargo drones and thermodynamic cycles (2 hours)
+END:VEVENT
+BEGIN:VEVENT
+UID:project2-planning-2@thermoproject2
+DTSTAMP:20260330T000012Z
+DTSTART;VALUE=DATE:20260404
+DTEND;VALUE=DATE:20260405
+SUMMARY:Project 2: Define assumptions and comparison criteria (1 hour)
+END:VEVENT
+BEGIN:VEVENT
+UID:project2-planning-3@thermoproject2
+DTSTAMP:20260330T000012Z
+DTSTART;VALUE=DATE:20260409
+DTEND;VALUE=DATE:20260410
+SUMMARY:Project 2: Ideal-cycle calculations and comparison (3 hours)
+END:VEVENT
+BEGIN:VEVENT
+UID:project2-planning-4@thermoproject2
+DTSTAMP:20260330T000012Z
+DTSTART;VALUE=DATE:20260412
+DTEND;VALUE=DATE:20260413
+SUMMARY:Project 2: Create report figures or plots (2 hours)
+END:VEVENT
+BEGIN:VEVENT
+UID:project2-planning-5@thermoproject2
+DTSTAMP:20260330T000012Z
+DTSTART;VALUE=DATE:20260416
+DTEND;VALUE=DATE:20260417
+SUMMARY:Project 2: Write first full report draft in Overleaf (3 hours)
+END:VEVENT
+BEGIN:VEVENT
+UID:project2-planning-6@thermoproject2
+DTSTAMP:20260330T000012Z
+DTSTART;VALUE=DATE:20260418
+DTEND;VALUE=DATE:20260419
+SUMMARY:Project 2: Revise report and finalize recommendation (2 hours)
+END:VEVENT
+BEGIN:VEVENT
+UID:project2-planning-7@thermoproject2
+DTSTAMP:20260330T000012Z
+DTSTART;VALUE=DATE:20260419
+DTEND;VALUE=DATE:20260420
+SUMMARY:Project 2: Submit report, AI log, and calendar proof (1 hour)
+END:VEVENT
+END:VCALENDAR
