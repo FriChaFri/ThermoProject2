@@ -1,0 +1,3 @@
+[console_scripts]
+thermo-kb = thermo_knowledge.cli:main
+thermo-kb-mcp = thermo_knowledge.mcp_server:main

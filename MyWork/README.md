@@ -33,6 +33,15 @@ Working record of the project:
 - `completed_logs/` for completed workshop/session logs
 - `source_materials/` for copied-in snippets or working extracts you want near the active work
 
+### `knowledge/`
+
+Local AI-retrieval tooling and runtime guidance:
+
+- `README.md` for setup, indexing, evaluation, and Codex MCP usage
+- `src/` for the repo-local knowledge system code
+- `evals/` for retrieval-quality checks
+- `runtime/` for generated local index artifacts
+
 ## Recommended Workflow
 
 1. Keep course assets in `Information/`.
