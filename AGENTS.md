@@ -54,6 +54,35 @@ This is the active execution area.
 - keep instructions short, direct, and operational
 - prefer documentation that answers “what goes here, why, and what should happen next”
 
+## Retrieval and Search Rules
+
+This repo has an OpenAI-backed knowledge search system for semantic retrieval across `Information/` and `MyWork/`.
+
+- prefer semantic knowledge search first when the task is conceptual, cross-document, or meaning-based
+- use semantic search when the user asks questions like “what did the instructor say about X,” “where did we discuss Y,” “find the most relevant notes,” or “pull together the best context across the repo”
+- use semantic search before large synthesis tasks, planning tasks, literature-style review tasks, or when you do not already know the right file to open
+- use the MCP knowledge tool when it is available in the current Codex session
+- if the MCP tool is not available, use the repo-local CLI described in `MyWork/knowledge/README.md`
+
+Manual file inspection is still required in many cases.
+
+- prefer direct file reads, `rg`, and targeted manual inspection when you already know the likely file or directory
+- use manual inspection for exact-string lookups, filenames, code symbols, path-specific edits, line-by-line verification, and final grounding before editing or citing
+- after semantic retrieval surfaces candidate sources, open the underlying files and verify the relevant passages before making claims, summaries, or edits
+- do not rely on vector search alone when the task depends on exact wording, exact numbers, exact filenames, or file-local structure
+
+Operational expectation:
+
+- for broad repo understanding, start with semantic retrieval and then narrow into manual inspection
+- for narrow execution on a known file, start manual and use semantic retrieval only if context is missing
+- keep provenance visible by citing the actual source files, not just the search result summaries
+
+Knowledge system location:
+
+- setup and workflow: `MyWork/knowledge/README.md`
+- MCP startup notes: `MyWork/knowledge/MCP_SETUP.md`
+- runtime vector store ID: `MyWork/knowledge/runtime/vector_store.json`
+
 ## Git Behavior
 
 Agents are expected to handle their own version-control hygiene proactively.

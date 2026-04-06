@@ -16,3 +16,12 @@ Primary agent operating instructions live in [AGENTS.md](/home/chafri/Documents/
 - `MyWork/meta/Project-2-video-summary.md` for consolidated course-video notes
 - `MyWork/project_log/AI-prompts-log.md` for the running AI-use record
 - `Information/reference_examples/ME-401-project2-example/` for the instructor example structure
+
+## Knowledge Search
+
+This repo includes an OpenAI-backed semantic search workflow for `Information/` and `MyWork/`.
+
+- use it when the task is meaning-based, cross-document, or exploratory
+- still use direct file inspection for exact text, exact numbers, known files, and final verification
+- operational guidance lives in [AGENTS.md](/home/chafri/Documents/ThermoProject2/AGENTS.md)
+- implementation and MCP setup live in [MyWork/knowledge/README.md](/home/chafri/Documents/ThermoProject2/MyWork/knowledge/README.md) and [MyWork/knowledge/MCP_SETUP.md](/home/chafri/Documents/ThermoProject2/MyWork/knowledge/MCP_SETUP.md)
