@@ -6,3 +6,6 @@ Information/course_materials/Project 2 Workshop Session Logs.mp4
 MyWork/knowledge/.venv/
 MyWork/knowledge/runtime/*
 !MyWork/knowledge/runtime/README.md
+__pycache__/
+*.egg-info/
+.pytest_cache/
