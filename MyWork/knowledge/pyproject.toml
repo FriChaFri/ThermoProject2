@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "thermo-knowledge"
+version = "0.1.0"
+description = "OpenAI-backed repo retrieval tooling for ThermoProject2"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "openai>=1.75.0",
+  "python-dotenv>=1.0.1",
+  "pypdf>=5.4.0",
+  "python-docx>=1.1.2",
+  "mcp>=1.6.0",
+]
+
+[project.scripts]
+thermo-knowledge = "thermo_knowledge.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+

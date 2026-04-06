@@ -3,3 +3,7 @@ Information/course_materials/Project 2 - example project explanation.mp4
 Information/course_materials/Project 2 AI Documentation.mp4
 Information/course_materials/Project 2 Overview.mp4
 Information/course_materials/Project 2 Workshop Session Logs.mp4
+.env
+.venv/
+*.egg-info/
+MyWork/knowledge/runtime/
