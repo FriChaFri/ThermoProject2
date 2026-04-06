@@ -14,6 +14,5 @@ Primary agent operating instructions live in [AGENTS.md](/home/chafri/Documents/
 
 - `AGENTS.md` for repository operating behavior
 - `MyWork/meta/Project-2-video-summary.md` for consolidated course-video notes
-- `MyWork/knowledge/README.md` for the local semantic-search and Codex MCP system
 - `MyWork/project_log/AI-prompts-log.md` for the running AI-use record
 - `Information/reference_examples/ME-401-project2-example/` for the instructor example structure
