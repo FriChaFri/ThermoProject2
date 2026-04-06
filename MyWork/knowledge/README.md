@@ -13,10 +13,22 @@ This workspace prepares `Information/` and `MyWork/` for OpenAI-backed retrieval
 1. Run `thermo-knowledge doctor` to verify local configuration.
 2. Run `thermo-knowledge prepare` to build a dry-run manifest and convert `.vtt` files into uploadable markdown transcripts.
 3. Review the generated manifest under `runtime/`.
-4. Only after explicit approval, run the live commands:
-   - `thermo-knowledge sync --execute`
-   - `thermo-knowledge search --live "your query"`
-5. Start the MCP bridge with `thermo-knowledge mcp` once the vector store is configured.
+4. Run `thermo-knowledge sync --execute` to push the current corpus into the OpenAI vector store.
+5. Run `thermo-knowledge search --live "your query"` to test retrieval.
+6. Start the MCP bridge with `thermo-knowledge mcp` once the vector store is configured.
+
+## Intake rule
+
+Whenever new user material is dropped into `input/` and then sorted into `Information/` or `MyWork/`, agents should treat index refresh as part of the same task.
+
+Use:
+
+```bash
+.venv/bin/python -m thermo_knowledge prepare
+.venv/bin/python -m thermo_knowledge sync --execute
+```
+
+That keeps newly organized files searchable for later agents and Codex sessions.
 
 ## Required environment
 
@@ -30,11 +42,9 @@ Optional settings:
 - `THERMO_KNOWLEDGE_ROOT` - override the repo root if needed
 - `THERMO_KNOWLEDGE_RUNTIME_DIR` - override the generated runtime directory
 
-## Cost guardrails
+## Cost notes
 
-The code is written so dry-run commands do not call OpenAI.
-
-Commands that can spend money are opt-in and require explicit flags:
+Live commands call OpenAI:
 
 - `sync --execute`
 - `search --live`

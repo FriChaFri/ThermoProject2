@@ -20,6 +20,7 @@ This is a staging area for newly provided user material.
 - treat files in `input/` as temporary intake, not permanent storage
 - rename staged files into clear, descriptive, date-aware names when possible
 - move staged files into their long-term homes after reviewing them
+- after moving staged files into `Information/` or `MyWork/`, refresh the knowledge index so the new material becomes searchable
 - if `input/` is empty, leave it available for future staging
 
 ### `Information/`
@@ -82,6 +83,9 @@ Knowledge system location:
 - setup and workflow: `MyWork/knowledge/README.md`
 - MCP startup notes: `MyWork/knowledge/MCP_SETUP.md`
 - runtime vector store ID: `MyWork/knowledge/runtime/vector_store.json`
+- refresh commands after new material is organized:
+  - `.venv/bin/python -m thermo_knowledge prepare`
+  - `.venv/bin/python -m thermo_knowledge sync --execute`
 
 ## Git Behavior
 
@@ -108,9 +112,10 @@ Agents are expected to handle their own version-control hygiene proactively.
 1. Check `input/`, top-level docs, and `git status`.
 2. Identify whether new materials belong in `Information/` or `MyWork/`.
 3. Rename and move staged materials into stable locations.
-4. Summarize, synthesize, or index materials when that would help future work.
-5. Update local documentation so the repo remains legible to the next agent.
-6. Stage and commit the completed changes with a concise, descriptive message.
+4. If new source material was added or reorganized, run `.venv/bin/python -m thermo_knowledge prepare` and `.venv/bin/python -m thermo_knowledge sync --execute` so it becomes searchable.
+5. Summarize, synthesize, or index materials when that would help future work.
+6. Update local documentation so the repo remains legible to the next agent.
+7. Stage and commit the completed changes with a concise, descriptive message.
 
 ## Bias Toward Action
 
