@@ -1,0 +1,95 @@
+Skip to Main Content
+Accessibility Overview
+Logo
+Sp26 - ME 401 - Engineering Systems & Apps- Shared screen with speaker view
+Mar 31, 2026 10:32 AM
+Download (12 MB)
+
+00:00:00/00:12:30
+
+Speed
+
+
+Only play highlights
+
+Audio Transcript
+Search transcript
+Kati Wada
+Kati Wada
+00:21
+Okay!
+Okay, that was kind of sad, but that's okay. So today we're gonna be doing,
+Designing more of Project 2…
+Kind of refining our design, and then, playing with a systems map, or making a systems map.
+And then, on Thursday, we're gonna be writing some pseudocode, so for the analysis, that you'll be doing for Project 2. It's gonna be… look different for everybody, but…
+We're gonna be doing most of that in class.
+So the goals for today is to choose and refine your project system. So most of the people
+From last class, chose their… their project, but it's imp…
+For this class, we're focused on refining things, looking at all of the details and everything that you need, within your whole entire system.
+Haha, and then also.
+To decide what you will analyze or optimize. So what is your study actually looking at? What are you trying to do with this project?
+And then, identify required physics, data, equations, right, software. Some of that we did a little bit last time, but this time we're going to be really refining everything specifically, like diff… like, laying out everything that we'll need to do. We're trying to create this map
+To encompass our entire, project.
+And so… so yeah, so that's, like, the systems back that we'll be making. So, you saw I've kind of came in with a bunch of little crafty items there with, like, markers and paper, so we can use that if we want. So, take the…
+It's the first 5 minutes to fill out your check-in. So these are the things that we're gonna do today. So start filling out your check-in.
+Might not take 5 minutes, maybe just give you a few minutes for that.
+Wow.
+How are you? I'm good. Do you think it'd be helpful to show the systems maps? Yes, please. I have made some, like…
+semi ones for this one, but they're not as detailed, so I would love to pop over to yours right after. Yeah, I think it would be good to sort of explain, like, the depth that we're expecting, I guess. 100%. You can make them so that this will be a 15-minute project, or you can
+Actually… Do a deeper analysis, so…
+Totally. Yeah, I was gonna actually… I forgot, I was going to ask you about that today. Yeah, the ones that I made, I was like, I want to make, like, kind of a one for each one of them. For each one of the… For each one of the projects? Yeah, yeah, yeah.
+But I was like, I don't know, I was just gonna make it pretty loose and, like, loosey-goosey, so… Yeah, I think this… I have it in these things, so it's like, start here, and, like, start, so I made one for each of them, and then pick my… and then, like, go through the process of choosing it, and then looking at, like.
+what actually would it entail before I get to pseudocode?
+Let's go.
+I love it. Yeah, we have sort of been explaining it to people, too, is like, if you're on an engineering… like, imagine that this is the only part of the job that you're doing, and then you're going to be moved to a different project. Like, you want to make sure that all of the energy… all the effort you put in can be gifted to someone else. Like, if it's… if you just hand them the results.
+Then 90% of the work you've done is just lost, and if they don't like those results, and they have to redo every… it's, like, important to show.
+This is why the documentation system thinking is valuable. And it helps to kind of plan out your steps, because if you didn't do this, and you went ahead and kind of…
+went, did a project, did your project, and then at the end, you're, like, you're realizing, like, oh, I didn't even think about this, or, like, this doesn't even make sense to do it today.
+Yeah, and it shows all those, like, where they diverge, or like, oh yeah, I see that. So doing this, you know, it brings all of those things to the forefront to let you kind of tackle them before you spend all the time doing that. Totally. And it makes… I mean, one of the things that I tried to emphasize in the videos is, like.
+Making the deliverables was…
+a very small percentage of the time I spend. Like, you build all these, and then when it comes time to, like.
+make a presentation, like, oh, I have full documentation of each step and why I made these choices, so I can just take these things and put them in, and look, now there's, like.
+that was very easy for me, which is why I think that…
+Yeah, trying to get these, like, digital tools across. It's all free and open source. It exists forever, and it just saves right to your Google Drive. Yeah, that's super nice. Yeah. We'll show them that, and if they want to do it by hand, I've got all those things. Totally. I think sometimes it's nice to, like… I think it's really good to do, like, to start, but, like, you have to… everything is iterations, you have to think about… Totally. Then they can, like, put it into
+Right. If they want to. Right.
+Okay, so hopefully everybody's started to fill out their check-in.
+Okay.
+So just kind of give… I'm just gonna give, like, a few slide lecture before I kinda let you go and start making this thing. So, big picture…
+is that you're designing the analysis yourself, right? So, the last one, we kind of, did half of the analysis for you, but this time, you're not going to have that.
+Right, and also last time, Max kind of made, like, the Rankin thing, if you ended up going that route, so there was a lot of things that was, like, built already. But this is something that you have a lot more control, a lot more free reign over. So you're going to be designing all of it yourself. It gives you a lot more freedom, which is awesome, and I think makes it more fun, but it makes it a little bit more challenging, right? Because you have to…
+Decide on a lot of things yourself.
+You're gonna write pseudocode so that the AI isn't just outputting something you have no idea what it is, right? You need to make sure that you, know what it's doing. You don't have to know the language, the coding languages, but you need to know the steps, right? You need to know, what you want the AI to do, what you want it to write. So this pseudocode is going to be
+instrumental in, building and generating the analyses and things that you need, that the AI is going to help you generate.
+And then you're gonna be able to accurately interpret the results, right? Because you're gonna know what it's actually doing. As opposed to just telling it to do something, and
+being really uncertain as to what you're… you're getting as a result of that. Because it could be that it, you know, did something completely different than you were anticipating, and then the results are reflecting of that.
+But this way, you get a lot more full control over what it's generating and helping you do. So, think of the AI like an intern helper.
+So you're, like, the big engineer, and you got an intern, and you're like, hey, write me some code to do this, right? And you want these things clearly defined. These are the steps that you're looking for. So you're an engineer telling the intern what to do.
+So, think like an engineer. If you are an engineer, you gotta think like one. You gotta ask a lot of questions. Be asking, like, what is the system?
+What physics governs it? What do you want to predict? What can you change? What makes it better? Are there assumptions that I have to make? There's so many different questions you should be asking yourself. You should constantly be asking yourself questions during this entire process.
+So before coding, before even getting into any of that analysis stuff, you must design the pipeline initially, because it allows you to pick apart
+your system and your analysis, and identify if there's any key problems in your thinking or your proposed system ahead of time, so you don't have to go through all of those steps and then at the end be like, okay.
+I… I…
+Actually, this doesn't even make sense to do, right? So you need to make sure to clearly define everything before you actually go do it. It's kind of like making your design for, like, senior design.
+And then, after you've done your design, then you go build it, right? Because you don't want to build something preemptively, and then in the end, find out, oh, like, this totally doesn't work because it's, you know, I built this frickin', like, heat exchanger out of, like.
+A lot of, like, wax, right?
+Or something, I don't know.
+So a systems map is a visual map, a visual representation of all of your
+The entire system, all the inputs and the outputs, any of the relationships between, any physics, any equations involved.
+It includes an information flow, so it's kind of like a flow chart, almost, as well, where it has, like, you have to do this before you do this, you have to compute this before you compute this. These are the things that you need to know in order to compute this, right? So it kind of is the entire flow of the system.
+So this is similar to a concept map, or a block diagram, or a flow chart, or anything like that. And then also, I put in parentheses, we're going to be adding, bits where our pseudocode will go in, and we can add arrows to different bits. So just make sure that you leave room for stuff.
+make it, like, really big and spread out initially, because you'll be adding a bunch of different components within. So just as, like.
+A really rudimentary example that I…
+drew up in, like, 2 minutes. I took, like, 2 minutes for each of the 3 different, topics. This is not what I want yours to look like, but it's just kind of, like, a visual idea.
+Again, this should take you longer to build. This was only, like, a couple of minutes. I just jotted some stuff down really quick. But I put, like, all of my inputs.
+And my little stars are, like, things that I could do parameter sweeps with, and then little extra arrows with multiple different colors, which is visually, can be visually pleasing, and can…
+help you categorize things, so maybe not just, like, circles, but you could block things to categorize them. So it's a really nice visual representation of… of…
+you know, your entire project. Arrows and stuff, sequences, so there's a top-to-bottom kind of general flow for these that I made. But again, this was just, like.
+really quick, rudimentary, jotting it down. I want to show you, what Max has built for this, for…
+Was this specifically for Project 2?
+what Maps is… maps… Max's system maps… systems map for his project, too, that he spent a lot more time on, than this. So, we'll go ahead and switch gears over to that.
+And…
+Like, Connor might not be able to see… Okay. That's okay.
+Hunter is not in class today. Class is required.
+So I'm going to go ahead and stop sharing.
+Cause the rest of this class is just gonna be working on it.
+Okie dokie, so…

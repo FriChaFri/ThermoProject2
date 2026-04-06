@@ -1,0 +1,298 @@
+Skip to Main Content
+Accessibility Overview
+Logo
+Sp26 - ME 401 - Engineering Systems & Apps- Shared screen with speaker view
+Mar 26, 2026 10:33 AM
+Download (67 MB)
+
+00:00:00/01:07:41
+
+Speed
+
+
+Only play highlights
+
+Audio Transcript
+Search transcript
+Kati Wada
+Kati Wada
+00:00:00
+Oh!
+It's like… Oh! Oh, that's lovely!
+Where'd you go?
+Oh, lovely! Great.
+Okay, anybody else want to share what they did, or where they went during Spring Break?
+Anybody doing anything super exciting?
+the… Bye.
+Whoa! How was that?
+Yeah, was it nice weather over there?
+Oh my god, that's perfect. Holy cow, I've always wanted to go to Zion. That'd be really cool.
+Okay, so, also, raise your hand if you watched the videos!
+Yeah! Max did a great job, huh? Okay, yeah, I'm so glad that worked out for everyone. And they're pretty short.
+So, yeah, it wasn't, hopefully it wasn't too bad for you guys.
+Hopefully it was very informative.
+So these videos, covered a lot of different topics.
+Designed to help you in navigating through Project 2.
+Okay, there we go.
+And so yeah, there was also the reading of Project 2 document. Hopefully you guys did that as well. So the videos hopefully framed the project a little bit. It covered the check-in and check-outs,
+for the workshops, and we'll be doing those today. And a new AI documentation format that will hopefully be a little bit easier for you guys, and for us in analyzing the data. We're always trying to constantly improve our process.
+And then it kind of went over just a general walkthrough of Project 2. So, the first thing that we'll do is our check-in. So, open up your devices, if you can, and go to, the…
+You can navigate to… let me share my… browser… So within… There we go.
+Within the Assignments tab, In that project, too.
+folder in the Assignments tab, there's these markdown files for the project. So this is the session ticket stuff.
+So you don't have to navigate to the GitHub if you don't want to. We just, Max just put them right here for ya. So, here's the session tickets.
+So you could just download those.
+And then also the AI prompt log, you don't need one for today, but the session ticket you'll need every single workshop. So make sure you download that, and then get started on your check-in.
+Likewise.
+Oh, yeah. Yeah, it's just… Okay, now I'm gonna set a little timer.
+You think 5 minutes is too much time? To have to do this? Yeah. No, I think that's… Fair? Okay. Should be pretty good.
+Okay, I'm setting a timer for 5 minutes.
+Check it.
+Is there a time?
+One fence.
+So we'll all… Yeah. So, that's how, like, having somebody long.
+Yeah, but at the time, it's not… I'm sorry, quick, don't attempt to do this. Oh, there's a checkout!
+Yeah, so… So, really, just like, you know, what are we doing today? It's gonna take probably an hour.
+Trying to decide what we… Yes, this is our…
+So, like, there's no wrong answer, like, your assumption is that today you are going to understand the topic better, or, like.
+It would be, if you were working on your system, right, then it would… it would be, like, this is no use for this one, you know, 5 seconds.
+But since we're not… we're just starting them to go by the same today, it's…
+Yeah. There's no wrong answer.
+It's like meeting minutes. Some of it's like meeting minutes.
+Yeah.
+Very meeting minutes. It's…
+I've actually recently learned that term. I was like, I take notes during all of my committee meetings and stuff. They're like, that's minutes, and I'm like, no.
+Yeah. It's a weird way to name it, I feel like. Right, I guess it's also… it's helpful, like, because when you actually track the time along with it, and not just the notes, then you understand, like… Totally, yeah.
+Hello. I just said, there's something that I just thought you guys would probably find cooler.
+Because, over the break, I did a… Sorry? I did a bit of a deep dive into pump design. Super cool. So I wrote… I wrote a program for optimizing pump design curves, and I had asked it like that, and several dimensions. I made a SOLIDWORKS model of the thing, according to that.
+Got it within 1% of the design proposal form as a simulation for Scribe, which was really quite nice. Yeah. And then… and then this, will be built in the next 30 days. Yeah, congratulations, that's great. Oh, holy cow!
+That's beautiful!
+the simulation for… Is this… what is this… is this for… Oh, yeah, I just… every time I have a break, you know, like, there's rest and all of that, of course, at least for me, there's therapy, to just do a deep dive. Yeah. In particular, like, because I… my main interest is rock history, we don't have a particular event.
+And in industry, wants to have that kind of experience and stuff.
+So I did this. Nice, I could get, you know, that's a bit of the experience. I might reach out to you this summer and see if I can grab some snippets of things that you've done for my classes. I did the right file, but I'm trying to change my directory, or repository, or whatever. I don't want to get out of this?
+So, this is where you can do your CD and change to whatever… whatever you would like to be. Do you…
+know where you want to. Okay. Well, can I show you…
+Are you about to switch gears here? Sure! I can help you… let… let's listen to the next part, and then I'll help you set up a working directory for Project 2. That'd be cool. Thanks, Max.
+Okay. Yeah, we'll have lots of little time here. Okay. Alright, so hopefully we got that going.
+Our goal for these is to guide us through the day, you know? We want to make sure that you guys are getting as much out of the class time as possible, and I think that this sort of thing really helps to, frame what we're doing, helps to reinforce some of the things that we talk about, and it also helps to organize things within your own mind.
+So hopefully that it's very helpful for you guys. Okay.
+Alright, so the next little bit that we'll be doing is to find your interests. So we've all read the Project 2 document.
+And that details a few different project options. So, there's 3 Project 2 options. There's the hydrothermal carbonization, biomass, wastewater treatment and cogeneration, and then the thermodynamic cycle comparison.
+And I give, kind of.
+Kind of like a brief, like, example outline of what one of those projects would look like, but it's totally up to you to…
+may, like, if you want to, conduct your project exactly how I've outlined it within the Project 2 document, or if you kind of want to think of it in a different light, you know, it's totally okay for you to take one of these things, one of these topics.
+And if you're really interested in one of them, and specifically maybe you're like, I really like cars or something, you know, you could do some sort of comparison, or thermodynamic cycle comparison for, like, diesel and auto cycle for, like, a particular car, or really delve into the nuances and the intricacies of, you know, optimizing vehicle performance, if that is your interest, and maybe that's what you
+want to do after you graduate?
+So really, kind of think about these things, look them up, and…
+Try to decide what speaks most to you and your interests.
+And so we'll take, like, 5 minutes to review that again, and to kind of select or try to decide which of the directions, you're most interested in. So I'll give a little bit less time than I have on there, so, like, 3 minutes. So open up the Project 2 options if you…
+or the Project 2 documents, if you haven't already.
+If you've already decided on one of these, just take a few minutes to look more into that particular option, and in what specific area you want to really focus on within that topic.
+Problematic.
+Totally.
+So, watching the facts, you heard the original.
+becomes really strange for me.
+I was looking at it as, okay, the city of Amsterdam approached me as a client and said, hey, do this. I think there's something here that I can make a solution out of. Let's make a solution.
+Yeah, exactly. That's why I was thinking about that.
+That, to me, is that, isn't it?
+When I do need, like, hypothesis, right? Because I wanted to, I wanted to see, like, okay, well, you know?
+I like the idea that only has a lot of plastic hands, and a lot of stuff. But yeah, it's actually…
+Do you have an idea? Which one of these? No.
+Yeah, that's, I love cycles. Those are so fun. Power cycles are…
+A good time. And it kind of… if you did do, like, a ranking cycle thingy for the first one, then…
+And it's… You can relate on us anymore.
+How are we feeling?
+My pleasure.
+Alright, so we'll reel it in a little bit. Does anybody want to share what their, topic
+is, if they have anything super cool. Nathan, do you want to share? You shared it with me just a second ago. I plan on doing, like, a hydrolysis reactor for waste plastics, so seeing if you could…
+maybe, like, a compact pyrolysis reactor to turn, like, household waste plastic into useful fuels like diesel, gasoline, butane, kerosene, stuff like that. Heck yeah, that's so cool!
+Anybody else want to share what their idea is for the project?
+Auburn? Okay. I wanted to do, special comparisons for the Idaho cold calls, nuclear power plant generation. Yeah! That's awesome!
+That's super cool!
+Awesome! What about, Thomas?
+I don't know if it's allowed, but that power cycle for MRI cooler. Heck yeah! But how that would compare to use, like, the brace or blanket cycle, because it uses what's called the…
+Totally. That's awesome! Heck yeah, that's super cool. Okay, anybody from this group right here?
+Please.
+Haven't really decided. Okay? Yes!
+Thanks.
+Yes.
+Oh, that's so funny. I'm so bad, thank you.
+I think what it is, is that, like, you have, like, your thing, your, like, list of things you gotta do, and then I always forget one of the ingredients, then I'm like, I'm good without it, and then it never works out. It's always a bad idea to continue. Okay.
+Or I forget… I forget to put something in, and then it tastes really weird.
+Okay, yeah, I think this is super-duper fun! We've got some good directions, some people are still not sure exactly.
+But that's okay, we'll take some more time to think about it. So, for the next some time, I'll probably check in with you guys in less than 10 minutes. But write down which project, or projects, plural, appeal to you, and why.
+And then what motivates you? Like, modeling, just in general. If you're like, heck yeah, I really like calculations, I really like doing the math, write that down.
+I really like studying the environmental impact of things. Write that down.
+Maybe you really like the design aspect of things. That's totally cool, too. So, just think about what specifically motivates you to work, to do the things that you do, to work, on projects in your classes, to be an engineer.
+So write those things down. So we'll do a little bit of mapping, and you can choose to write… to make it, like a concept map with, like, circles if you want to draw it, you know, on a piece of paper. You could write down, like, this is my hydrothermal hybridization circle, and then attached to that circle, I like the design and stuff, I like…
+Environmental impact, and stuff like that. And then you can add little lines to each of those circles as well.
+So we'll take some time to do that.
+And you're welcome to, if you want… if you don't have a writing utensil, and if you're like, man, I'm really antsy and I want to get up and, like, do stuff, you're welcome to, like, use this space on the whiteboard. So if you want to get up and, like, draw a concept map for yourself on the whiteboard, and then just take a picture of it afterwards, totally welcome to do that.
+Yeah, I'm excited to see…
+I'm really excited by the lunch after that.
+Okay, so…
+experimental process for that.
+Also, we're in a lot of restaurants.
+map, like, where things change, and where…
+Like, throw it back in the book.
+I mean, it's not bad that it's not the time.
+Yeah, it's kind of frequent.
+But that's all…
+It's something that I've put on as a… Well, I think it's…
+Oh, yeah, yeah, yeah, so if they just… Actually, I don't have…
+It doesn't have to take 10%?
+That's about this time.
+I'm not testing, So the sample process was meant as, like…
+Yeah, I can do that.
+Like, let's talk a little bit about how we might help.
+I don't know.
+I know.
+Yeah, no, which is good.
+And that's what, like, okay, yeah.
+a lot, and then…
+Something like that.
+People who have, some of the nationality.
+Yeah, but I'm gonna have to get everybody in the market.
+Yeah, there's a lot to…
+So, it's not a nice scenario.
+And it was a lot, right?
+I guess all that is, how is the facilities consider material in August?
+I don't know, my understanding is that everyone said you can be a markdown, right?
+For the assignments, is there an extreme one, like, for the national?
+I really like how it works under it.
+Correct? Yeah, well, and I think that's the, like, you think just to have established what you got, and then you're…
+It's like, oh, okay.
+They got to the point.
+You know what I'm saying? Yeah.
+Oh, I know.
+And then I'll put it…
+Cool, yeah, that's right.
+I'll do not want my dad.
+I think what's important is…
+kind of had a goal, What is the reason you have?
+So I think I get…
+So, like you should have said, what are the, what are the major challenges?
+Whatever it is.
+I mean, like, this is my plan, and then we can maybe do it for the public.
+Yeah. What do you… light bulb.
+Yeah, and so you just want to be… you just want to think about, like, how can we go scratch that? The camera did go off a while ago.
+This goes until… Alright, wrap up your thoughts in the next couple of minutes, or next minute.
+You just want to have all that, but pretty much… Alright, we're gonna pause for just a second.
+Okay, just pausing for a second. You can continue on with your conversation right after this, it's totally fine.
+But, I wanted to kind of move us along today. So, for the next little bit of time, unless you're kind of still working out the little bits for choosing your project and stuff like that, I want you to brainstorm what resources and tools that you'll need. So, whether it be
+Python, or if you really want to do this in MATLAB, that's totally okay as well. Excel, or if you need different references, or what specific data sets, and be as specific as possible. So if you need,
+some… If you need to find… Like, the… The amount of… Of wood chippings per… you know…
+per capita of this particular forest, or something like that, that is typically extracted from this different type of thing? I don't know. Like, be really
+specific. Figure out, like, exactly… like, if you were plotting this, figure out what your X and Y is, right? Figure out your axes. Try to accurately define, like, what exact data sets you need, what exact parameters you need, what equations
+you need. So this will be really, really important. So if you're doing the right cycle, look up in your book if the cycle that you're comparing is within our textbook. Look up all the different equations associated.
+If you're using variable-specific… variable-specific heats.
+Or not, if you're assuming that it's going to be fairly constant, because your temperature difference is, not very big.
+That's okay as well. so write down all the equations of hand-pressed for the things. So, I think the cycles, it's pretty easy to see what equations you need. You have to, you know, go based off of, either the book, or if you are looking into a cycle that is… that we haven't talked about, then maybe do a little bit of research into that.
+Identify knowledge gaps, so that would be knowledge gap, right? If it's a cycle you don't know anything about, identify that. What equations are utilized within those different types of cycles, right? So…
+Take the next 10 minutes to be very specific in listing out exactly what you need, what data you need, what parameters you need, what equations you need. Write them down. And then we'll do a little sharing after that. So it'll take 10 minutes to do that.
+Okay.
+Yeah.
+I'm hearing some, like, really cool ideas in here. Yeah, I think.
+It'll be a fun, a fun series of presentations. Yeah! Yeah, I'm excited.
+He tries his motor, and he's, like, fine for him.
+Absolutely.
+Yeah, so that's a, I would say different, like, consider it.
+So, like, what are you doing for your power?
+Oh, we're talking… I didn't want to be like, we're not… Emergency backup, or whatever.
+One question I have is that, like, your biogas before it was sent to the school in your tournament? Yeah, but, like, if we need to… honestly, having my projects, much analysis, all of this stuff that happens…
+biogas, just like we're…
+If you want to, it depends what your, focus on. If you wanted to include the entire process, kind of as, like, the whole thing, that's totally okay. Unless if you wanted to… if you wanted to dive into some specific aspect of the process, that's also okay.
+So it's more like an, system effort that's like…
+Yeah, that's probably okay. Yeah, I think that's fine, so long as…
+You know, you've got some other thing that you're kind of…
+What, what specifically are you looking into, like, optimizing, or… Like, this is what…
+But then that wouldn't include, like, all the power requirements. But, like, okay, well, we're not including assets. Yeah. That's substantially.
+Can I do just kind of a general estimate, for, like, this is how much…
+you could… you likely would use in this sort of process. There might be some available information online, which could be useful, or it could be something that you…
+I think that's fine as well. So long as there's, like, adequate rigor, like, the rest of your accounts, then I go into that.
+Yeah, absolutely. It's a great job.
+Yeah, you could try something like that. But you could say that, you know, within your report, you could say, you know, something that, is of concern with this sort of, progress, but, this is not within the right now.
+So, working with people on a project… Yeah.
+Yeah, yeah. Like, or just kind of general guidelines for our rigor, I kind of expect, you know? But if you kind of go, you know, into it with just, like, being…
+That's totally fine. There would be cards that were powered.
+Pretty much, like, a stove, like a furnace, like, on the car. So, like, there are vehicles out there that have been powered by other types of vehicles.
+If that… if your focus is just generally need to compare them, that's totally… you can do that if you want.
+Or, if you want us to refine, you know, for, like, a specific vehicle, like, my last congressional… Yeah. I guess…
+Oh, no, I always say that.
+Nice to go talk to you
+Oh, that's cool! I was just looking at the back, and I was like, is that, like, a bear or something? So, I'm like, nice.
+interesting, and I think you're really fascinated by it.
+Yeah, initially, when I, like, made that, it was, like, two separate documents, but I just wanted to streamline it into just one. So yeah, it's just one.
+Thank you.
+Okay, we're just gonna do a quick pause again.
+Okay, so, I feel like we all have a… I feel like most people have a pretty good understanding of, like, their project, and, like, have an idea in mind. I made this, like.
+Before, with the sharing is caring section,
+I feel like now most people kind of already have, like, their buddies, but I'll give a show of hands. Is anybody working alone currently that wants a buddy?
+Okay, so everybody who has a buddy
+Everybody who wants a buddy already has a buddy.
+Okay, good, good, good. So we don't have to do this, arduous process, but I do want some… some sharing now. So, we had some sharing before with some initial ideas, but does anybody want to share,
+Their ideas now that they've kind of fleshed out or thought about it a little bit more?
+Yes, Leo.
+We're doing the first project with the agency, and…
+We had the idea that if we chose an area that had
+A few different bio fields readily available in that area, that it would be more meaningful to, like.
+choose a fuel that works better for a specific region than choosing, like, something that's, like, across the globe that would have no relation to each other. Totally. Yeah, I like that. That's nice. Do you have any particular location in mind? We're gonna do either. Like, sawdust, and we're… Heck yeah!
+Heck yeah!
+Nice, that sounds good.
+I asked for somebody in this group beforehand, and I got… I heard from some other people, but I didn't… well, you, Wyatt, do you have an idea?
+Cool! Nice.
+Aww, that's…
+What about… yes, Auburn? We've kind of narrowed it down, so we're still doing the Idaho Bald, nuclear power plant, but now we're thinking about different working fluids we could use.
+And we were exploring, like, more of the natural resources that are available here in Idaho. We were talking about, like, lead in particular. It could be used as, like, a working fluid, so we just wanted to compare a few different versions of it in the cycle to see what would be the most…
+I hope we explained resources. Heck yeah!
+That's super cool, I like that a lot. It's awesome.
+What about… what about… I haven't talked to you guys in the back, what about Cam?
+Do you have a project idea in mind? Yeah, we're gonna do the,
+It was the last one, where the bears looks at.
+Cool! For any particular thing, or just in general, like, just comparing…
+Here are all, like, the auto fees will…
+Nice. I have a… I have…
+quite a few other people, Sam was also thinking about doing the…
+engine thing, but for jet engines! Do you want to speak a little bit more to that?
+Sam?
+We'll do.
+I think it's good to compare the port tonight, or not.
+No, that's fine. Yeah. I think that's totally great. Yeah, just, comparing your four different cycles, that… that was the example, that I provided for that particular project topic. But I… but…
+I was talking to Sam earlier. Kaka!
+I…
+No, you're okay! I really liked your idea also, so you were doing the thermodynamic cycles, but you guys are talking about the jet engines. Do you want to speak a little bit more to that?
+pointed out a point that the more generic cycles aren't exactly ideal for dead engines. That's been researched already, so it's gonna go through, and it's gonna observe variations of them, right? Yes, this assumption.
+Could be looking, brighton, turbojet cycles, afterburners, turbo fans, and then react cycles instead. Heck yeah!
+Freakin' sweet.
+Pleasure.
+We're gonna do the basic water.
+Need to research what economic is arguing.
+on the third set.
+more widely available, and then once they're doing that.
+Could actually be to that object, but,
+But that's all we are right now.
+Good morning.
+That's cool. Nice.
+Okay, maybe we'll do… Blue, one more. What about you guys?
+Gonna try and do so.
+Analyzing negative, or no, auto and diesel cycles?
+For either, like, drag racing cars.
+Or a bite.
+Maybe I can do direct tracing? Cool! Cool!
+I just wanted to drag race, I think that would be so freaking awesome.
+I would like to have the opportunity at least one time in my life. Okay, I'm just curious…
+Raise your hand if you're choosing the first project.
+Does mine fall under that pool?
+Yeah.
+Cool? Raise your hand if you're choosing the second one!
+Alright, and what about the third one?
+There's, like, a pretty good split for these ones, I like that. Awesome. Okay, cool.
+So we've shared a little bit. Let's see, we only got a few more minutes. Make sure to take the rest of this time to fill out your WS6 checkout, and then you're gonna turn it in.
+as a markdown, just as it is, don't convert it into other things. Turn it in under the WS6 Attendance on Canvas.
+So it's in the Assignments tab. W66 Attendance, yes.
+I want to view the screen.
+And the work there!
+Or murder.
+We're just arguing with that.
+Gonna be all the one I invite you to help us with.
+Yeah, yeah.

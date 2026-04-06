@@ -1,0 +1,102 @@
+Skip to Main Content
+Accessibility Overview
+Logo
+Sp26 - ME 401 - Engineering Systems & Apps- Shared screen with speaker view
+Apr 2, 2026 10:26 AM
+Download (72 MB)
+
+00:00:00/01:23:34
+
+Speed
+
+
+Only play highlights
+
+Audio Transcript
+Search transcript
+Kati Wada
+Kati Wada
+04:39
+Oh! Okay.
+So, for today, we're going to be continuing to plan our analysis. We're going to be planning our computational workflow.
+by writing pseudocode? Raise your hand if you've written pseudocode before.
+Raise your hand, hi!
+Just a few people? Okay.
+So, pseudocode isn't, like, actually writing the code explicitly, so you don't have to know the syntax or the language. So it doesn't matter MATLAB, Python, what have you. Pseudocode is writing the steps that the code does.
+So it's like, if you write your code, and like, after each line of code, you say what it does.
+Pseudocode is like saying what each line does, right? So, we're explaining exactly, step by step, what we want the code to do. And we're going to be connecting this code to the pseudocode to the system map.
+That you made previously, so,
+Make sure if you don't have it, at least you probably have a screenshot of it, or a picture of it, and you can identify what sections,
+would use your pseudocode. So, like, if you were doing multiple different calculations, maybe you've got a few different Python files, right, for a few different things.
+connect them back to your system map idea. If you don't have it directly with you, if you had it kind of folded up and you left it at home or whatever,
+At least identify what section, or what particular topic, or what bubble in your system map that this, different parts of your pseudocode,
+Ties to, topic-wise.
+And then you're gonna prepare prompts for AI code generation.
+So take 5 minutes to fill out your check-in, probably just 3. I don't know why I say 5. I think that's a lot of time.
+Take a few minutes to fill out your check-in.
+With a microphone, I could, like, beatbox or something.
+Yeah.
+Sharer.
+Went for a run and everything.
+having coffee. It's so windy out, I didn't really want to, like, go over. Yeah, but I mean, yeah, I'm feeling like…
+strangely lethargic, and like… I don't know, I think it's maybe, like, all of a sudden we had sun. Like, the change, yeah. Yeah. I've, like, talked to multiple people this morning, and we're all just like… Yeah, a little warm. Yeah, there's too much to do. But it's nice, there is snow up on Lucky Peak and stuff, it's gorgeous out, so… Yeah. That's good. Yeah, it's not too bad out,
+Yeah, and last night, I stayed up a little bit extra late, because I was…
+We had Bellagarth last night. Oh, okay. And so we Bellagarth in the rain. Oh, dang, that's exhausting. Yeah, it was exhausting, but it was, like, surprising. Even though the clouds were heavy, it was, like, bright until, like, late. Yeah. And so then I didn't realize how late it was, and then I was like, holy cow, I need to go home. Yeah.
+And I need to make dinner, I need a shower. I still have a bunch of stuff to do, yeah.
+I painted a picture of a friend during birthdays on Friday, yeah. Can I see? A picture of it.
+Pull it up here, and with acrylic, or… It's marker and watercolor, I use watercolor pencils. Oh, beautiful! I love it! They're really into horsies?
+I don't know, but this is, like, a thing, you know, make a little picture for someone, they can do what they will, but yeah, it's just, like, us thinking about you. Yeah, she's… I have these two really close friends that live down the street, and their mom…
+Moved in with them, and it's her, their moms.
+her mom's birthday. I don't know how old shell is turning, but she's a super sweet, she's just, like, the nicest lady, so… That's so nice. Yeah, it'll be so nice, I give her a little thing, because I'm leaving… I leave tomorrow. My good friend is defending his thesis.
+Tomorrow morning, so I'm going to Montana for the weekend, yeah.
+Yeah, I'm gonna miss her party. Okay, I'll be sure to, like, make something for her. Yeah, but then I was like, oh, dang, does that mean I need to paint a picture for my friend for his thesis thing? Like… Oh, no! No, I'm going to, one of my good friend's…
+defenses today. Oh, nice. Yeah. Here? Yeah. Her name is, Freshde… Rajab… Rajabi Kuchi. Okay. I can't pronounce her last name. Freshde.
+And, she has been in David's lab for a long time. Oh, cool. And, she is defending in the rec building today at 1 o'clock, so I have to leave my department meeting early, and I have to present in the department meeting, so I need to, like, hurry. Yeah. Yeah.
+Alright, hopefully you guys have all filled out your check-ins.
+And continue to do so, you know, if you,
+You haven't finished that, but you're welcome to continue.
+So what are you going to compare or optimize? That is the big, big question for… before you write your pseudocode, you need to identify that. I think a lot of folks identified it already last class, so these are, you know.
+questions that you need to ask yourself, like, what do you hope to achieve with this project? What are your outputs? Right? So it's going to be your outputs and your systems map. Maybe you've identified a bunch of things, but then you need to really narrow it down into, like.
+A few really, really sharp points, just before you decide to…
+code something. In writing your pseudocode, you might… it might, elucidate some things that you maybe didn't think of that you… maybe you need to know. So, maybe some inputs that you didn't, identify prior.
+And then, why are these meaningful? I think it's really important to, write down the motivation for why you're doing these things. Why are you trying to find the efficiency? I think efficiency is a really easy one to motivate, right? Why are you trying to find
+The most optimal feedstock, right? So these are some things that will be useful to you, especially when writing your report, and then doing your final presentation as well. So writing down your… or typing up your motivations, I think, is really important and beneficial, and it can help you kind of fine-tune those ideas.
+And then, what do these things tell you? So, another thing is to plan your figures.
+I know, I…
+saw that some of you guys did that within your systems maps last time, is to plan your figures, but that's one thing that I'd like you guys to do today, because that will influence your pseudocode, right? What are your… and your outputs, also. So, what figures do you think would be the most useful, to…
+provide some… maybe some guidance on, you know, like, the energy system stuff that we did at the beginning of the semester. So those are the types of plots that
+I think are really beneficial for that system. What types of plots would be beneficial for you and your system? So I think planning your figures is really important for, this whole system's idea generation, defining your outputs, and then writing your pseudocode.
+I keep clicking the arrow, but I'm just scrolling.
+Okay, so, pseudocode is just plain language, right? You can choose to write it.
+how you want to, right? You don't… it… I'm not going to grade you based on your sentence structure. If you don't want to write full sentences, that's totally fine. But, you know, things that you understand in plain language
+That are very, very detailed steps, steps step-by-step describing your algorithm. Code is very step-oriented, right? There's a bajillion steps to do one little thing, right? So, breaking things down into their
+tiniest points that you could find possible, I think, is going to be very useful for you. This also, doing this, writing this pseudocode, and defining what you want it to do in the end.
+prevents blind trust in AI, because you know exactly what the AI is writing, right? You know the type of analysis, you know what you're looping over, you know all of your different parameters and stuff, so this is, really crucial for, utilizing AI effectively, and not just putting blind trust into something, because
+The AI might output something that you…
+You think maybe it's like, okay, yeah, this makes sense, kind of.
+But maybe they did something in the middle there in their analysis that was totally off-kilter, and something that maybe you didn't even want it to do in the first place. Maybe it had a bunch of assumptions that you really were like, man, this does not apply to my particular situation, and maybe it makes your outputs completely useless and meaningless. But maybe you don't know that because you can't read the code, because maybe you're not really good at Python. So this prevents that from happening.
+happening, right?
+So writing all of the steps in plain language really helps with that.
+So your pseudocode must include inputs and constraints, so very similar to your… what you wrote in your,
+Systems map?
+Also, optimization loops, parametric sweeps, calculations in order, and output generation. These are just big terms, right? I want you to really go into each one of these.
+And clearly identify the smallest steps possible so that you could write the most, the most optimal
+pseudocode that will provide you with the best output in AI code. So, make sure that you're, you know, going little by little steps. Maybe your input is…
+Energy, okay? Well,
+maybe energy input for… maybe you're, like, plugging in a pump, right? You're trying to figure out the best pump. What is the amount of power that you have to provide to the pump, okay? So that's very…
+more… a lot more detail than just energy, right? So what is the power that you have to provide to the pump?
+So be very detailed in that, in your, pseudocode.
+And then, an example, this is just, like, a bare outline, and again, this is kind of on the higher level, too, because I'm limited with the amount of space I have on these slides. But define constraints and assumptions. These are very specific constraints, very specific assumptions. Create an array of parameter values.
+For each parameter value, calculate intermediate properties, apply governing equations, compute performance metric, store results, and then generate some plots.
+So that's, again, where the, identifying your… planning your figures out really comes in handy there.
+Okay, and then update your systems map. If you have it available with you, then you can include this algorithm flow in your systems map. If you don't have it with you, like, if you left it at home or whatever, if it was on a paper, then again, I'd like you to…
+Clearly articulate where each bit of your pseudocode,
+points to within your pseudo-map, or your… your…
+systems map, and I'm combining the words.
+Yeah, I'm a little sleepy today, I'm combining words and all sorts of things. Okay, and then we'll do some AI stuff after that. So, first, we'll go,
+Let's see…
+Maybe I'll… just leave it on this slide, I think would be the most useful for you guys. Let me know if you want me to change to a different slide. But here is your work time! You can write all of this in class. It is a homework, so this will be turned in.
+And I'll check in with you guys in, like.
+I don't know, 10 minutes, I'll check in with you guys, I'm gonna be taking attendance, and then, after I take attendance, I'll walk around the room, check on you guys, and Max can, do some walking around the room.
+In the meantime.
+Okay, break!
