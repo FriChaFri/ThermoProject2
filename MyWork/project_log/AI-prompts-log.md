@@ -26,6 +26,30 @@ ok, i want you to do the full assignment so I can compare. Please do the full as
 
 **Reflection:** AI was most useful here for retrieval, organization, and turning lecture guidance into a structured draft. The engineering value still depends on checking that the map matches the intended project scope and assumptions.
 
+## Entry — 2026-04-06
+**Context:** Revising WS7 after reviewing newly added screenshots, slide decks, and multimodal Gemini search results from the workshop recordings.
+
+**Intent:** Determine what the professor actually meant by a systems map and replace the earlier overly broad flowcharts with a more accurate analysis-focused map.
+
+**Prompt:**
+```
+[GPT-5 Codex]
+I just added a bunch of stuff, including some screenshots, into the repo. I want you to look at all those examples and the rest of the project and the latest powerpoints I added to figure out how to best approch WS7. tell me the point of WS7, and what the professor is looking for. do a mix of embedding search, as well as manual search by looking at the screenshots directly
+
+----
+[GPT-5 Codex]
+ok i added gemini embeddings for the videos, so please use that to search the videos better and get an even better idea of what to do for this, then talk to me about it
+
+----
+[GPT-5 Codex]
+ok, please get rid of the old flow charts and make a new one that is actually what it is suposed to be
+```
+**Response Summary:** The AI used transcript search, screenshot inspection, slide review, and Gemini multimodal video retrieval to confirm that WS7 should be a compact analysis map showing inputs, equations, flow, outputs, and suitability rather than a full project-lifecycle chart.
+
+**What I Did With It:** I replaced the earlier WS7 chart set with a single cleaner systems map that follows the example style shown in class more closely.
+
+**Reflection:** AI was especially helpful for cross-checking text-based interpretation against visual examples from slides and video. The revision showed that multimodal retrieval was useful not just for finding information faster, but for correcting the framing of the engineering artifact itself.
+ 
 ## Entry — YYYY-MM-DD
 **Context:** <!---(What stage of the project were you in?)-->
 
