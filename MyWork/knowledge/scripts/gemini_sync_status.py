@@ -21,11 +21,15 @@ VIDEO_SEGMENT_SECONDS = 30
 def run_command(args: list[str]) -> str:
     result = subprocess.run(
         args,
-        check=True,
+        check=False,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
         text=True,
     )
+    if result.returncode != 0 and result.stdout.strip() == "" and result.stderr.strip() == "":
+        return ""
+    if result.returncode != 0:
+        raise RuntimeError(f"Command failed ({result.returncode}): {' '.join(args)}\n{result.stderr.strip()}")
     return result.stdout.strip()
 
 
