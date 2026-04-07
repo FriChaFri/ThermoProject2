@@ -17,6 +17,7 @@ Provided class-facing resources:
 - March 26, 2026 workshop Zoom recording and transcript on topic selection and resource planning
 - March 31, 2026 workshop Zoom recording and transcript on systems mapping
 - April 2, 2026 workshop Zoom recording and transcript on pseudocode planning
+- short assignment prompt notes for the systems map and pseudocode workshop submissions
 - `2026-project-2-workshop-zoom-summaries.md` for a consolidated summary of the three 2026 workshop recordings
 
 ### `reference_examples/`
