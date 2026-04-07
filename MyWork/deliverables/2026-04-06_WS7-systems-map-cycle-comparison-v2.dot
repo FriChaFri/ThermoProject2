@@ -1,0 +1,68 @@
+digraph WS7SystemsMapV2 {
+    graph [
+        rankdir=LR,
+        splines=ortho,
+        nodesep=0.4,
+        ranksep=0.7,
+        pad=0.2,
+        bgcolor="white"
+    ];
+
+    node [
+        shape=box,
+        style="rounded,filled",
+        fillcolor="#F8FAFC",
+        color="#475569",
+        fontname="Helvetica",
+        fontsize=12,
+        margin="0.14,0.1"
+    ];
+
+    edge [
+        color="#64748B",
+        arrowsize=0.75,
+        penwidth=1.2
+    ];
+
+    question [label="Main Question\nWhich thermodynamic cycle is the\nbest fit for a cargo/delivery drone?", fillcolor="#E0F2FE", color="#0284C7"];
+
+    inputs [label="Inputs / Constraints\n- chosen drone application\n- operating assumptions\n- comparison basis\n- practical limits: weight, size,\n  complexity, usefulness", fillcolor="#F1F5F9"];
+
+    physics [label="Required Physics / Equations\n- ideal cycle relations\n- efficiency equations\n- heat in / heat out\n- net work or power output", fillcolor="#F1F5F9"];
+
+    modules [label="Cycle Comparison Modules", fillcolor="#FEF3C7", color="#D97706"];
+    otto [label="Otto"];
+    diesel [label="Diesel"];
+    brayton [label="Brayton"];
+    rankine [label="Rankine"];
+
+    metrics [label="Common Outputs\n- efficiency\n- heat input\n- net work / power\n- operating range notes\n- practical drone fit", fillcolor="#DCFCE7", color="#16A34A"];
+
+    compare [label="Comparison Step\nCompare the four cycles on the\nsame metrics", fillcolor="#FCE7F3", color="#DB2777"];
+
+    result [label="Recommendation\nSelect the cycle that gives the best\nengineering tradeoff for the drone", fillcolor="#EDE9FE", color="#7C3AED"];
+
+    figures [label="Possible Figure / Table\nbar chart or summary table\nfor final comparison", fillcolor="#FFF7ED", color="#EA580C"];
+
+    question -> inputs;
+    question -> physics;
+    inputs -> modules;
+    physics -> modules;
+
+    modules -> otto;
+    modules -> diesel;
+    modules -> brayton;
+    modules -> rankine;
+
+    otto -> metrics;
+    diesel -> metrics;
+    brayton -> metrics;
+    rankine -> metrics;
+
+    metrics -> compare;
+    compare -> result;
+    compare -> figures;
+
+    { rank=same; inputs; physics }
+    { rank=same; otto; diesel; brayton; rankine }
+}
