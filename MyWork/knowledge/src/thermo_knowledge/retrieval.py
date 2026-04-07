@@ -199,7 +199,7 @@ def _sync_gemini_videos(settings: Settings, index: LocalIndex, embedder: GeminiE
     return index.upsert_records("gemini_video", records)
 
 
-def search(settings: Settings, query: str, provider: ProviderName = "gemini", limit: int = 5, compare: bool = False) -> dict:
+def search(settings: Settings, query: str, provider: ProviderName = "openai", limit: int = 5, compare: bool = False) -> dict:
     if provider == "all" or compare:
         return {
             "query": query,

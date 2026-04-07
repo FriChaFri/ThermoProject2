@@ -59,6 +59,12 @@ This is the active execution area.
 
 This repo has a local multi-provider knowledge search system for semantic retrieval across `Information/` and `MyWork/`.
 
+Current default:
+
+- use OpenAI embeddings and search by default
+- do not use Gemini by default because it is currently too expensive for routine repo sync
+- only switch back to Gemini if the user explicitly asks for it
+
 - prefer semantic knowledge search first when the task is conceptual, cross-document, or meaning-based
 - use semantic search when the user asks questions like “what did the instructor say about X,” “where did we discuss Y,” “find the most relevant notes,” or “pull together the best context across the repo”
 - use semantic search before large synthesis tasks, planning tasks, literature-style review tasks, or when you do not already know the right file to open
@@ -85,7 +91,7 @@ Knowledge system location:
 - runtime indexes: `MyWork/knowledge/runtime/indexes/`
 - refresh commands after new material is organized:
   - `.venv/bin/python -m thermo_knowledge prepare`
-  - `.venv/bin/python -m thermo_knowledge sync --provider gemini --execute`
+  - `.venv/bin/python -m thermo_knowledge sync --provider openai --execute`
 
 ## Git Behavior
 
@@ -112,7 +118,7 @@ Agents are expected to handle their own version-control hygiene proactively.
 1. Check `input/`, top-level docs, and `git status`.
 2. Identify whether new materials belong in `Information/` or `MyWork/`.
 3. Rename and move staged materials into stable locations.
-4. If new source material was added or reorganized, run `.venv/bin/python -m thermo_knowledge prepare` and `.venv/bin/python -m thermo_knowledge sync --provider gemini --execute` so it becomes searchable.
+4. If new source material was added or reorganized, run `.venv/bin/python -m thermo_knowledge prepare` and `.venv/bin/python -m thermo_knowledge sync --provider openai --execute` so it becomes searchable.
 5. Summarize, synthesize, or index materials when that would help future work.
 6. Update local documentation so the repo remains legible to the next agent.
 7. Stage and commit the completed changes with a concise, descriptive message.

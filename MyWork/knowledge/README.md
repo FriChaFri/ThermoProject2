@@ -1,6 +1,8 @@
 # Repo Knowledge System
 
-This workspace prepares `Information/` and `MyWork/` for local multi-provider retrieval without mixing generated artifacts into the source material.
+This workspace prepares `Information/` and `MyWork/` for local retrieval without mixing generated artifacts into the source material.
+
+OpenAI is the default provider for this repo. Gemini support remains available in the codebase, but it is not the routine workflow right now because the multimodal sync is too expensive.
 
 ## What lives here
 
@@ -13,9 +15,9 @@ This workspace prepares `Information/` and `MyWork/` for local multi-provider re
 1. Run `thermo-knowledge doctor` to verify local configuration.
 2. Run `thermo-knowledge prepare` to build a manifest and convert `.vtt`, `.docx`, `.pdf`, and `.pptx` files into prepared markdown exports.
 3. Review the generated manifest under `runtime/`.
-4. Run `thermo-knowledge sync --provider gemini --execute` to build the Gemini multimodal local index over prepared text, rendered PowerPoint slides, standalone images, and videos.
-5. Optionally run `thermo-knowledge sync --provider openai --execute` to build a separate OpenAI text-only comparison index.
-6. Run `thermo-knowledge search "your query"` to test Gemini retrieval, or `thermo-knowledge search "your query" --provider all --compare` to compare both providers.
+4. Run `thermo-knowledge sync --provider openai --execute` to build the default local text index.
+5. Run `thermo-knowledge search "your query"` to test retrieval.
+6. Optionally run `thermo-knowledge sync --provider gemini --execute` only if the user explicitly wants the higher-cost multimodal index.
 7. Start the MCP bridge with `thermo-knowledge mcp` once the local indexes are ready.
 
 ## Intake rule
@@ -26,7 +28,7 @@ Use:
 
 ```bash
 .venv/bin/python -m thermo_knowledge prepare
-.venv/bin/python -m thermo_knowledge sync --provider gemini --execute
+.venv/bin/python -m thermo_knowledge sync --provider openai --execute
 ```
 
 That keeps newly organized files searchable for later agents and Codex sessions.
@@ -35,8 +37,8 @@ That keeps newly organized files searchable for later agents and Codex sessions.
 
 Place secrets in the repo root `.env` file.
 
-- `OPENAI_API_KEY` - required for live sync and live search
-- `GEMINI_API_KEY` - required for Gemini multimodal sync and search
+- `OPENAI_API_KEY` - required for the default sync and search workflow
+- `GEMINI_API_KEY` - only required if Gemini is explicitly re-enabled for multimodal sync and search
 
 Optional settings:
 
@@ -49,7 +51,7 @@ Optional settings:
 
 Live commands call remote embedding APIs:
 
-- `sync --provider gemini --execute`
 - `sync --provider openai --execute`
+- `sync --provider gemini --execute` when Gemini is explicitly enabled
 - `search`
 - `mcp` when serving live search requests

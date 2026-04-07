@@ -80,11 +80,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     sync_parser = subparsers.add_parser("sync")
     sync_parser.add_argument("--execute", action="store_true")
-    sync_parser.add_argument("--provider", choices=("openai", "gemini", "all"), default="gemini")
+    sync_parser.add_argument("--provider", choices=("openai", "gemini", "all"), default="openai")
 
     search_parser = subparsers.add_parser("search")
     search_parser.add_argument("query")
-    search_parser.add_argument("--provider", choices=("openai", "gemini", "all"), default="gemini")
+    search_parser.add_argument("--provider", choices=("openai", "gemini", "all"), default="openai")
     search_parser.add_argument("--limit", type=int, default=5)
     search_parser.add_argument("--compare", action="store_true")
 
