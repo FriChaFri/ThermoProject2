@@ -65,6 +65,22 @@ now please do WS8. do some searching to make sure you do it right, then make the
 **What I Did With It:** I used the pseudocode draft as the current WS8 deliverable and kept it aligned with the revised WS7 systems map.
 
 **Reflection:** AI was most helpful for translating general lecture guidance into a structured algorithm for my specific project. The useful part was not just drafting text quickly, but making sure the pseudocode stayed tied to the system map, outputs, and figure plans.
+
+## Entry — 2026-04-06
+**Context:** Preparing the WS8 pseudocode for direct submission after the full draft was already completed.
+
+**Intent:** Create a cleaner submission-ready file that contains only the pseudocode with no extra explanatory framing.
+
+**Prompt:**
+```
+[GPT-5 Codex]
+ok, please make a submission ready file that only has the psudocode in it.
+```
+**Response Summary:** The AI created a separate WS8 submission file containing only the pseudocode modules and steps.
+
+**What I Did With It:** I kept the full draft for reference and used the stripped-down version as the cleaner submission artifact.
+
+**Reflection:** AI was useful for quickly reshaping the same content for a different deliverable format without changing the underlying analysis logic.
  
 ## Entry — YYYY-MM-DD
 **Context:** <!---(What stage of the project were you in?)-->
