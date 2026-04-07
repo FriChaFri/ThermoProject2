@@ -7,6 +7,7 @@ from openai import OpenAI
 
 from .config import Settings, vector_store_record_path
 from .corpus import SourceDocument
+from .powerpoint import enrich_pptx_markdown
 
 
 def build_client(settings: Settings) -> OpenAI:
@@ -34,6 +35,13 @@ def upload_manifest(settings: Settings, manifest: list[SourceDocument]) -> dict:
     record_path = write_vector_store_record(settings, vector_store.id)
     uploaded = []
     for item in manifest:
+        if item.source_type == "pptx":
+            source_path = settings.repo_root / item.relative_path
+            upload_path = Path(item.upload_path)
+            if enrich_pptx_markdown(settings, client, source_path, upload_path):
+                data = upload_path.read_bytes()
+                item.bytes = len(data)
+                item.sha256 = _hash_bytes(data)
         with Path(item.upload_path).open("rb") as handle:
             file_obj = client.files.create(file=handle, purpose="assistants")
         client.vector_stores.files.create(
@@ -48,6 +56,12 @@ def upload_manifest(settings: Settings, manifest: list[SourceDocument]) -> dict:
         )
         uploaded.append({"file_id": file_obj.id, "path": item.relative_path})
     return {"vector_store_id": vector_store.id, "record_path": str(record_path), "uploaded": uploaded}
+
+
+def _hash_bytes(data: bytes) -> str:
+    import hashlib
+
+    return hashlib.sha256(data).hexdigest()
 
 
 def search_vector_store(settings: Settings, query: str, limit: int = 5) -> dict:

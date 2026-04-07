@@ -11,9 +11,9 @@ This workspace prepares `Information/` and `MyWork/` for OpenAI-backed retrieval
 ## Safe workflow
 
 1. Run `thermo-knowledge doctor` to verify local configuration.
-2. Run `thermo-knowledge prepare` to build a dry-run manifest and convert `.vtt` files into uploadable markdown transcripts.
+2. Run `thermo-knowledge prepare` to build a dry-run manifest and convert `.vtt`, `.docx`, `.pdf`, and `.pptx` files into uploadable markdown exports.
 3. Review the generated manifest under `runtime/`.
-4. Run `thermo-knowledge sync --execute` to push the current corpus into the OpenAI vector store.
+4. Run `thermo-knowledge sync --execute` to push the current corpus into the OpenAI vector store. For `.pptx` files, sync also renders slides and adds multimodal visual summaries so image-heavy slides become searchable.
 5. Run `thermo-knowledge search --live "your query"` to test retrieval.
 6. Start the MCP bridge with `thermo-knowledge mcp` once the vector store is configured.
 

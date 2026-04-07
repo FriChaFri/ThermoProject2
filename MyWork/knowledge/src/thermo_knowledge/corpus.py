@@ -10,9 +10,10 @@ from docx import Document
 from pypdf import PdfReader
 
 from .config import Settings
+from .powerpoint import convert_pptx_to_markdown
 
 TEXT_EXTENSIONS = {".md", ".txt"}
-SUPPORTED_EXTENSIONS = {".md", ".txt", ".vtt", ".docx", ".pdf"}
+SUPPORTED_EXTENSIONS = {".md", ".txt", ".vtt", ".docx", ".pdf", ".pptx"}
 SKIP_DIRS = {".git", "input", "__pycache__", "runtime", ".venv", "venv"}
 
 
@@ -92,6 +93,9 @@ def _prepare_upload_file(settings: Settings, source: Path) -> tuple[Path, bool]:
         target = runtime_sources / safe_relative.with_suffix(".md")
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(_extract_pdf(source), encoding="utf-8")
+        return target, True
+    if source.suffix.lower() == ".pptx":
+        target = convert_pptx_to_markdown(settings, source)
         return target, True
     return source, False
 
