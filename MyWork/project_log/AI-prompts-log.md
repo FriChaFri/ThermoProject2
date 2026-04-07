@@ -49,6 +49,22 @@ ok, please get rid of the old flow charts and make a new one that is actually wh
 **What I Did With It:** I replaced the earlier WS7 chart set with a single cleaner systems map that follows the example style shown in class more closely.
 
 **Reflection:** AI was especially helpful for cross-checking text-based interpretation against visual examples from slides and video. The revision showed that multimodal retrieval was useful not just for finding information faster, but for correcting the framing of the engineering artifact itself.
+
+## Entry — 2026-04-06
+**Context:** Beginning WS8 after completing the revised WS7 systems map for the thermodynamic cycle comparison project.
+
+**Intent:** Verify the workshop expectations for pseudocode and produce a submission-ready pseudocode document that matches the systems map and Project C scope.
+
+**Prompt:**
+```
+[GPT-5 Codex]
+now please do WS8. do some searching to make sure you do it right, then make the psudocode
+```
+**Response Summary:** The AI searched the April 2 workshop transcript, the WS8 prompt, the Week 12 slide deck, the screenshot notes, and the reference example pseudo-code context, then drafted a step-by-step pseudocode document tailored to the cargo/delivery drone cycle-comparison project.
+
+**What I Did With It:** I used the pseudocode draft as the current WS8 deliverable and kept it aligned with the revised WS7 systems map.
+
+**Reflection:** AI was most helpful for translating general lecture guidance into a structured algorithm for my specific project. The useful part was not just drafting text quickly, but making sure the pseudocode stayed tied to the system map, outputs, and figure plans.
  
 ## Entry — YYYY-MM-DD
 **Context:** <!---(What stage of the project were you in?)-->
