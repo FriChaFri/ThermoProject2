@@ -12,15 +12,16 @@ Use this command as the MCP server entry:
 
 ## What the server exposes
 
-- `knowledge_search(query, limit=5)` - runs live search against the configured OpenAI vector store
+- `knowledge_search(query, limit=5, provider="gemini", compare=False)` - runs live search against the local Gemini and/or OpenAI indexes
 
 ## Before starting the server
 
-1. Make sure `.env` contains `OPENAI_API_KEY`.
+1. Make sure `.env` contains `GEMINI_API_KEY`, and optionally `OPENAI_API_KEY` if you want comparison search.
 2. Run `thermo-knowledge prepare`.
-3. Run `thermo-knowledge sync --execute` once you are ready to pay for uploads and embeddings.
-4. Confirm `MyWork/knowledge/runtime/vector_store.json` exists, or set `OPENAI_VECTOR_STORE_ID` in `.env`.
+3. Run `thermo-knowledge sync --provider gemini --execute` once you are ready to pay for Gemini embeddings.
+4. Optionally run `thermo-knowledge sync --provider openai --execute` to build the comparison index.
+5. Confirm `MyWork/knowledge/runtime/indexes/` exists after sync.
 
 ## Important note
 
-Live MCP queries will call OpenAI and can cost money. Keep the server stopped until the vector store is ready and you actually want Codex to use paid search.
+Live MCP queries will call the configured embedding APIs and can cost money. Keep the server stopped until the indexes are ready and you actually want Codex to use paid search.

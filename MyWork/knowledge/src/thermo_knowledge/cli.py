@@ -2,22 +2,26 @@ from __future__ import annotations
 
 import argparse
 import json
-from pathlib import Path
 
 from .config import load_settings
 from .corpus import build_manifest, write_manifest
 from .mcp_server import run as run_mcp
-from .openai_store import search_vector_store, upload_manifest
+from .retrieval import search, sync_provider
 
 
 def cmd_doctor() -> int:
     settings = load_settings()
     settings.runtime_dir.mkdir(parents=True, exist_ok=True)
+    settings.index_dir.mkdir(parents=True, exist_ok=True)
     payload = {
         "repo_root": str(settings.repo_root),
         "runtime_dir": str(settings.runtime_dir),
+        "index_dir": str(settings.index_dir),
         "openai_api_key_present": bool(settings.openai_api_key),
-        "openai_vector_store_id_present": bool(settings.openai_vector_store_id),
+        "gemini_api_key_present": bool(settings.gemini_api_key),
+        "openai_embedding_model": settings.openai_embedding_model,
+        "gemini_embedding_model": settings.gemini_embedding_model,
+        "video_segment_seconds": settings.video_segment_seconds,
     }
     print(json.dumps(payload, indent=2))
     return 0
@@ -37,45 +41,31 @@ def cmd_prepare() -> int:
     return 0
 
 
-def cmd_sync(execute: bool) -> int:
+def cmd_sync(execute: bool, provider: str) -> int:
     settings = load_settings()
     manifest_path = settings.runtime_dir / "manifest.json"
     if not manifest_path.exists():
         raise SystemExit("Run `thermo-knowledge prepare` before sync.")
-    manifest = build_manifest(settings)
     if not execute:
         print(
             json.dumps(
                 {
                     "ready": True,
-                    "message": "Dry run only. Re-run with --execute to upload files and create or update the vector store.",
-                    "document_count": len(manifest),
+                    "provider": provider,
+                    "message": "Dry run only. Re-run with --execute to rebuild the selected local index.",
                 },
                 indent=2,
             )
         )
         return 0
-    result = upload_manifest(settings, manifest)
+    result = sync_provider(settings, provider=provider)
     print(json.dumps(result, indent=2))
     return 0
 
 
-def cmd_search(query: str, live: bool, limit: int) -> int:
-    if not live:
-        print(
-            json.dumps(
-                {
-                    "ready": True,
-                    "message": "Live API search is disabled by default. Re-run with --live to query OpenAI.",
-                    "query": query,
-                    "limit": limit,
-                },
-                indent=2,
-            )
-        )
-        return 0
+def cmd_search(query: str, provider: str, limit: int, compare: bool) -> int:
     settings = load_settings()
-    result = search_vector_store(settings, query=query, limit=limit)
+    result = search(settings, query=query, provider=provider, limit=limit, compare=compare)
     print(json.dumps(result, indent=2))
     return 0
 
@@ -89,11 +79,13 @@ def build_parser() -> argparse.ArgumentParser:
 
     sync_parser = subparsers.add_parser("sync")
     sync_parser.add_argument("--execute", action="store_true")
+    sync_parser.add_argument("--provider", choices=("openai", "gemini", "all"), default="gemini")
 
     search_parser = subparsers.add_parser("search")
     search_parser.add_argument("query")
-    search_parser.add_argument("--live", action="store_true")
+    search_parser.add_argument("--provider", choices=("openai", "gemini", "all"), default="gemini")
     search_parser.add_argument("--limit", type=int, default=5)
+    search_parser.add_argument("--compare", action="store_true")
 
     subparsers.add_parser("mcp")
     return parser
@@ -107,9 +99,9 @@ def main() -> int:
     if args.command == "prepare":
         return cmd_prepare()
     if args.command == "sync":
-        return cmd_sync(execute=args.execute)
+        return cmd_sync(execute=args.execute, provider=args.provider)
     if args.command == "search":
-        return cmd_search(query=args.query, live=args.live, limit=args.limit)
+        return cmd_search(query=args.query, provider=args.provider, limit=args.limit, compare=args.compare)
     if args.command == "mcp":
         run_mcp()
         return 0

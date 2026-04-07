@@ -19,9 +19,11 @@ Primary agent operating instructions live in [AGENTS.md](/home/chafri/Documents/
 
 ## Knowledge Search
 
-This repo includes an OpenAI-backed semantic search workflow for `Information/` and `MyWork/`.
+This repo includes a local semantic search workflow for `Information/` and `MyWork/`.
 
 - use it when the task is meaning-based, cross-document, or exploratory
+- Gemini is the default multimodal index and includes prepared text, images, PowerPoint slide renders, and videos
+- OpenAI can be indexed separately for side-by-side comparison
 - still use direct file inspection for exact text, exact numbers, known files, and final verification
 - operational guidance lives in [AGENTS.md](/home/chafri/Documents/ThermoProject2/AGENTS.md)
 - implementation and MCP setup live in [MyWork/knowledge/README.md](/home/chafri/Documents/ThermoProject2/MyWork/knowledge/README.md) and [MyWork/knowledge/MCP_SETUP.md](/home/chafri/Documents/ThermoProject2/MyWork/knowledge/MCP_SETUP.md)

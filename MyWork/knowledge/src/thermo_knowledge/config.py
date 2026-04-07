@@ -19,8 +19,14 @@ def _find_repo_root() -> Path:
 class Settings:
     repo_root: Path
     runtime_dir: Path
+    index_dir: Path
     openai_api_key: str | None
-    openai_vector_store_id: str | None
+    gemini_api_key: str | None
+    openai_embedding_model: str
+    openai_embedding_dimensions: int
+    gemini_embedding_model: str
+    gemini_embedding_dimensions: int
+    video_segment_seconds: int
 
 
 def vector_store_record_path(runtime_dir: Path) -> Path:
@@ -33,18 +39,18 @@ def load_settings() -> Settings:
     runtime_dir = Path(
         os.getenv("THERMO_KNOWLEDGE_RUNTIME_DIR", repo_root / "MyWork" / "knowledge" / "runtime")
     ).resolve()
-    stored_vector_store_id = None
-    record_path = vector_store_record_path(runtime_dir)
-    if record_path.exists():
-        try:
-            import json
-
-            stored_vector_store_id = json.loads(record_path.read_text(encoding="utf-8")).get("vector_store_id")
-        except Exception:
-            stored_vector_store_id = None
+    index_dir = Path(
+        os.getenv("THERMO_KNOWLEDGE_INDEX_DIR", runtime_dir / "indexes")
+    ).resolve()
     return Settings(
         repo_root=repo_root,
         runtime_dir=runtime_dir,
+        index_dir=index_dir,
         openai_api_key=os.getenv("OPENAI_API_KEY"),
-        openai_vector_store_id=os.getenv("OPENAI_VECTOR_STORE_ID") or stored_vector_store_id,
+        gemini_api_key=os.getenv("GEMINI_API_KEY"),
+        openai_embedding_model=os.getenv("OPENAI_EMBEDDING_MODEL", "text-embedding-3-small"),
+        openai_embedding_dimensions=int(os.getenv("OPENAI_EMBEDDING_DIMENSIONS", "768")),
+        gemini_embedding_model=os.getenv("GEMINI_EMBEDDING_MODEL", "gemini-embedding-2-preview"),
+        gemini_embedding_dimensions=int(os.getenv("GEMINI_EMBEDDING_DIMENSIONS", "768")),
+        video_segment_seconds=int(os.getenv("THERMO_KNOWLEDGE_VIDEO_SEGMENT_SECONDS", "30")),
     )

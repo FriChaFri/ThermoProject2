@@ -3,16 +3,16 @@ from __future__ import annotations
 from mcp.server.fastmcp import FastMCP
 
 from .config import load_settings
-from .openai_store import search_vector_store
+from .retrieval import search
 
 mcp = FastMCP("thermo-project2-knowledge")
 
 
 @mcp.tool()
-def knowledge_search(query: str, limit: int = 5) -> dict:
-    """Search the ThermoProject2 OpenAI vector store."""
+def knowledge_search(query: str, limit: int = 5, provider: str = "gemini", compare: bool = False) -> dict:
+    """Search the ThermoProject2 local knowledge indexes."""
     settings = load_settings()
-    return search_vector_store(settings, query=query, limit=limit)
+    return search(settings, query=query, provider=provider, limit=limit, compare=compare)
 
 
 def run() -> None:

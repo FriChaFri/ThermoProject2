@@ -57,7 +57,7 @@ This is the active execution area.
 
 ## Retrieval and Search Rules
 
-This repo has an OpenAI-backed knowledge search system for semantic retrieval across `Information/` and `MyWork/`.
+This repo has a local multi-provider knowledge search system for semantic retrieval across `Information/` and `MyWork/`.
 
 - prefer semantic knowledge search first when the task is conceptual, cross-document, or meaning-based
 - use semantic search when the user asks questions like “what did the instructor say about X,” “where did we discuss Y,” “find the most relevant notes,” or “pull together the best context across the repo”
@@ -82,10 +82,10 @@ Knowledge system location:
 
 - setup and workflow: `MyWork/knowledge/README.md`
 - MCP startup notes: `MyWork/knowledge/MCP_SETUP.md`
-- runtime vector store ID: `MyWork/knowledge/runtime/vector_store.json`
+- runtime indexes: `MyWork/knowledge/runtime/indexes/`
 - refresh commands after new material is organized:
   - `.venv/bin/python -m thermo_knowledge prepare`
-  - `.venv/bin/python -m thermo_knowledge sync --execute`
+  - `.venv/bin/python -m thermo_knowledge sync --provider gemini --execute`
 
 ## Git Behavior
 
@@ -112,7 +112,7 @@ Agents are expected to handle their own version-control hygiene proactively.
 1. Check `input/`, top-level docs, and `git status`.
 2. Identify whether new materials belong in `Information/` or `MyWork/`.
 3. Rename and move staged materials into stable locations.
-4. If new source material was added or reorganized, run `.venv/bin/python -m thermo_knowledge prepare` and `.venv/bin/python -m thermo_knowledge sync --execute` so it becomes searchable.
+4. If new source material was added or reorganized, run `.venv/bin/python -m thermo_knowledge prepare` and `.venv/bin/python -m thermo_knowledge sync --provider gemini --execute` so it becomes searchable.
 5. Summarize, synthesize, or index materials when that would help future work.
 6. Update local documentation so the repo remains legible to the next agent.
 7. Stage and commit the completed changes with a concise, descriptive message.
