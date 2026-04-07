@@ -1,0 +1,124 @@
+digraph WS7SystemsMap {
+    graph [
+        rankdir=TB,
+        splines=ortho,
+        nodesep=0.35,
+        ranksep=0.55,
+        pad=0.2,
+        bgcolor="white"
+    ];
+
+    node [
+        shape=box,
+        style="rounded,filled",
+        fillcolor="#F8FAFC",
+        color="#475569",
+        fontname="Helvetica",
+        fontsize=11,
+        margin="0.12,0.08"
+    ];
+
+    edge [
+        color="#64748B",
+        arrowsize=0.7,
+        penwidth=1.1
+    ];
+
+    goal [label="Project Goal\nCompare Otto, Diesel, Brayton,\nand Rankine cycles for a\ncargo or delivery drone", fillcolor="#E0F2FE", color="#0284C7"];
+    context [label="Define application context\ndrone mission, power needs,\npayload expectations"];
+    question [label="Define engineering question\nWhich cycle is the best fit\nfor the drone application?"];
+
+    assumptions [label="Define assumptions and constraints", fillcolor="#F1F5F9"];
+    a1 [label="Ideal-cycle\ncomparison basis"];
+    a2 [label="Working fluid choice\nor simplification"];
+    a3 [label="Operating temperature\nand pressure ranges"];
+    a4 [label="Practical constraints\nweight, size, complexity,\nusefulness"];
+    a5 [label="Comparison metrics\nefficiency, power output,\nheat input, operating range"];
+
+    physics [label="Collect required physics\nand equations", fillcolor="#F1F5F9"];
+    p1 [label="Thermodynamic\nstate relations"];
+    p2 [label="Cycle-specific ideal\nefficiency relations"];
+    p3 [label="Heat input and\nheat rejection"];
+    p4 [label="Net work / power\noutput relations"];
+    p5 [label="Temperature-pressure-\nvolume relationships"];
+
+    modules [label="Build cycle analysis modules", fillcolor="#F1F5F9"];
+    m1 [label="Otto cycle module", fillcolor="#FEF3C7", color="#D97706"];
+    m2 [label="Diesel cycle module", fillcolor="#FEF3C7", color="#D97706"];
+    m3 [label="Brayton cycle module", fillcolor="#FEF3C7", color="#D97706"];
+    m4 [label="Rankine cycle module", fillcolor="#FEF3C7", color="#D97706"];
+
+    outputs [label="Compute outputs for each cycle", fillcolor="#DCFCE7", color="#16A34A"];
+    o1 [label="Efficiency"];
+    o2 [label="Heat input"];
+    o3 [label="Net work or\npower output"];
+    o4 [label="Operating range\nnotes"];
+    o5 [label="Application fit\nnotes"];
+
+    table [label="Store results in\ncomparison table"];
+    figures [label="Generate figures", fillcolor="#FCE7F3", color="#DB2777"];
+    f1 [label="Figure 1\ncycle efficiency comparison"];
+    f2 [label="Figure 2\npower output or heat\ninput comparison"];
+    f3 [label="Figure 3\nengineering tradeoff\nsummary for drone use"];
+
+    interpret [label="Interpret tradeoffs", fillcolor="#F1F5F9"];
+    i1 [label="Which cycle is\nmost efficient?"];
+    i2 [label="Which cycle best matches\ndrone constraints?"];
+    i3 [label="Which cycle has the clearest\npractical disadvantages?"];
+
+    recommendation [label="Final recommendation", fillcolor="#EDE9FE", color="#7C3AED"];
+    r1 [label="Recommend best cycle\nfor drone application"];
+    r2 [label="State key assumptions\nand limitations"];
+    r3 [label="Identify future work\nor extensions"];
+
+    goal -> context;
+    goal -> question;
+    context -> assumptions;
+    question -> assumptions;
+
+    assumptions -> a1;
+    assumptions -> a2;
+    assumptions -> a3;
+    assumptions -> a4;
+    assumptions -> a5;
+    assumptions -> physics;
+
+    physics -> p1;
+    physics -> p2;
+    physics -> p3;
+    physics -> p4;
+    physics -> p5;
+    physics -> modules;
+
+    modules -> m1;
+    modules -> m2;
+    modules -> m3;
+    modules -> m4;
+
+    m1 -> outputs;
+    m2 -> outputs;
+    m3 -> outputs;
+    m4 -> outputs;
+
+    outputs -> o1;
+    outputs -> o2;
+    outputs -> o3;
+    outputs -> o4;
+    outputs -> o5;
+    outputs -> table;
+
+    table -> figures;
+    figures -> f1;
+    figures -> f2;
+    figures -> f3;
+    figures -> interpret;
+
+    interpret -> i1;
+    interpret -> i2;
+    interpret -> i3;
+    interpret -> recommendation;
+
+    recommendation -> r1;
+    recommendation -> r2;
+    recommendation -> r3;
+}
