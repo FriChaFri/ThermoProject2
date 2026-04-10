@@ -97,6 +97,48 @@ process the input file, embed it with openAI, (not gemini) then do a search for 
 **What I Did With It:** I used the result to clarify that WS9 is not asking for the full final AI log by itself, but for the key ingredients that should also feed into the final AI documentation template submission.
 
 **Reflection:** AI was helpful for tying a very short assignment prompt back to the surrounding course guidance and examples. The important part was verifying the semantic-search results against the actual transcript text before deciding what the workshop deliverable meant.
+
+## Entry — 2026-04-10
+**Context:** Building the first actual Project C analysis script after completing the WS7 systems map, WS8 pseudocode, and WS9 interpretation work.
+
+**Intent:** Use AI to turn the planned cycle-comparison workflow into a real baseline Python script, plus the supporting context, prompt, explanation, and output artifacts required for WS9.
+
+**Prompt:**
+```
+[GPT-5 Codex]
+You are helping with ME 401 Project 2, Project C.
+
+I am comparing the Otto, Diesel, Brayton, and Rankine cycles for a cargo or delivery drone application. I already have a systems map and pseudocode, and now I need a real baseline Python script for Workshop 9.
+
+Please write a beginner-friendly but well-structured Python script that:
+
+1. Uses clearly labeled assumptions at the top of the file.
+2. Compares Otto, Diesel, Brayton, and Rankine at one baseline design point each.
+3. Calculates at minimum:
+   - thermal efficiency
+   - one additional comparable performance metric such as net specific work
+4. Stores the results in a structured table that can be saved to disk.
+5. Produces at least one clean comparison figure that I could later reuse in my report.
+6. Includes a short recommendation layer that combines the thermodynamic results with brief practical notes for drone use.
+7. Uses readable function-based organization with one calculation block per cycle and a common output section.
+8. Keeps the model explicitly idealized and transparent rather than pretending to be a validated propulsion design.
+
+Important constraints:
+- Assume I am still learning Python, so clarity matters.
+- Keep dependencies minimal and standard.
+- Make the script runnable from the repo root using the local `.venv`.
+- If Rankine needs property data, use a clearly documented simplified baseline approach rather than bringing in a heavy steam-property dependency unless it is truly necessary.
+- Add concise comments where they help explain non-obvious calculations.
+
+Also provide:
+- a short explanation of what the code does
+- a representative code snippet that shows the core structure clearly
+```
+**Response Summary:** The AI produced a baseline Project C Python workflow with one function per cycle, saved results tables, a comparison figure, a context file, an explanation, and a representative snippet for the WS9 package.
+
+**What I Did With It:** I kept the general AI-produced workflow, but tightened the project framing, verified the formulas and assumptions, chose a simplified Rankine baseline instead of a heavier property-library dependency, added a local `requirements.txt`, and ran the script in the repo `.venv` to generate the saved table and figure outputs.
+
+**Reflection:** AI was useful for accelerating the transition from planned workflow to runnable code, especially in keeping the script organized and well documented. The important limit is that the engineering assumptions still had to be checked and made explicit, particularly for the cross-cycle comparison basis and the simplified Rankine treatment.
  
 ## Entry — YYYY-MM-DD
 **Context:** <!---(What stage of the project were you in?)-->

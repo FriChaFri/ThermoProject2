@@ -10,6 +10,7 @@ This directory is the traceable working record for Project 2.
 
 - `templates/` - reusable templates such as session tickets
 - `artifacts/` - intermediate notes, tables, diagrams, and working context
+- `python_scripts/` - runnable analysis scripts and local dependency notes
 - `completed_logs/` - finished workshop or session records
 - `source_materials/` - copies of small source references you want close to the work
 

@@ -1,0 +1,118 @@
+{
+  "project": "Project C thermodynamic cycle comparison",
+  "application": "Cargo/delivery drone",
+  "assumptions": {
+    "air_standard": {
+      "T1_K": 300.0,
+      "p1_kPa": 101.325,
+      "gamma": 1.4,
+      "cp_kJ_per_kgK": 1.004,
+      "cv_kJ_per_kgK": 0.718
+    },
+    "cycle_specific": {
+      "Otto": {
+        "compression_ratio": 10.0,
+        "heat_added_kJ_per_kg": 650.0
+      },
+      "Diesel": {
+        "compression_ratio": 18.0,
+        "cutoff_ratio": 2.0
+      },
+      "Brayton": {
+        "pressure_ratio": 8.0,
+        "turbine_inlet_temperature_K": 1400.0
+      },
+      "Rankine": {
+        "boiler_pressure_MPa": 8.0,
+        "condenser_pressure_kPa": 10.0,
+        "turbine_inlet_temperature_K": 773.15,
+        "h1_kJ_per_kg": 191.8,
+        "vf_m3_per_kg": 0.00101,
+        "h3_kJ_per_kg": 3375.0,
+        "s3_kJ_per_kgK": 6.6,
+        "sf_kJ_per_kgK": 0.476,
+        "sfg_kJ_per_kgK": 7.67,
+        "h_fg_kJ_per_kg": 2392.0
+      }
+    },
+    "practical_fit_notes": {
+      "Otto": {
+        "score": 0.75,
+        "summary": "Strong power density and simpler packaging than a closed steam cycle, but moderate efficiency limits endurance."
+      },
+      "Diesel": {
+        "score": 0.65,
+        "summary": "High thermal efficiency supports endurance, though compression-ignition hardware and fuel-system mass are still penalties."
+      },
+      "Brayton": {
+        "score": 0.85,
+        "summary": "Continuous-flow architecture and aircraft heritage are attractive, but simple-cycle efficiency can be weak at small drone scale."
+      },
+      "Rankine": {
+        "score": 0.2,
+        "summary": "The boiler, condenser, and working-fluid loop make this the least practical fit for a cargo drone despite respectable idealized work output."
+      }
+    },
+    "score_method": "0.45 * normalized efficiency + 0.25 * capped specific-work score + 0.30 * practical-fit score",
+    "specific_work_cap_kJ_per_kg": 700.0,
+    "rankine_note": "Rankine state properties are anchored to a simplified set of steam-table values for a baseline screening model."
+  },
+  "results": [
+    {
+      "cycle": "Diesel",
+      "thermal_efficiency": 0.631137,
+      "net_specific_work_kJ_per_kg": 604.07,
+      "heat_added_kJ_per_kg": 957.11,
+      "state_summary": "T2=953.3 K, T3=1906.6 K, T4=791.7 K under r=18.0, rc=2.0",
+      "practical_fit_score": 0.65,
+      "practical_summary": "High thermal efficiency supports endurance, though compression-ignition hardware and fuel-system mass are still penalties.",
+      "efficiency_score": 1.0,
+      "work_score": 0.8629580783010624,
+      "recommendation_score": 0.8607,
+      "thermal_efficiency_pct": 63.11,
+      "recommended": true
+    },
+    {
+      "cycle": "Otto",
+      "thermal_efficiency": 0.601893,
+      "net_specific_work_kJ_per_kg": 391.23,
+      "heat_added_kJ_per_kg": 650.0,
+      "state_summary": "T2=753.6 K, T3=1658.9 K, T4=660.4 K under r=10.0",
+      "practical_fit_score": 0.75,
+      "practical_summary": "Strong power density and simpler packaging than a closed steam cycle, but moderate efficiency limits endurance.",
+      "efficiency_score": 0.9536640257105102,
+      "work_score": 0.5589004844860384,
+      "recommendation_score": 0.7939,
+      "thermal_efficiency_pct": 60.19,
+      "recommended": false
+    },
+    {
+      "cycle": "Brayton",
+      "thermal_efficiency": 0.447955,
+      "net_specific_work_kJ_per_kg": 385.24,
+      "heat_added_kJ_per_kg": 859.99,
+      "state_summary": "T2=543.4 K, T3=1400.0 K, T4=772.9 K under rp=8.0",
+      "practical_fit_score": 0.85,
+      "practical_summary": "Continuous-flow architecture and aircraft heritage are attractive, but simple-cycle efficiency can be weak at small drone scale.",
+      "efficiency_score": 0.7097589132701514,
+      "work_score": 0.5503399349106673,
+      "recommendation_score": 0.712,
+      "thermal_efficiency_pct": 44.8,
+      "recommended": false
+    },
+    {
+      "cycle": "Rankine",
+      "thermal_efficiency": 0.398495,
+      "net_specific_work_kJ_per_kg": 1265.27,
+      "heat_added_kJ_per_kg": 3175.13,
+      "state_summary": "Simplified steam-table anchor points with x4=0.798, h2=199.9, h4=2101.7 kJ/kg",
+      "practical_fit_score": 0.2,
+      "practical_summary": "The boiler, condenser, and working-fluid loop make this the least practical fit for a cargo drone despite respectable idealized work output.",
+      "efficiency_score": 0.6313915502640723,
+      "work_score": 1.0,
+      "recommendation_score": 0.5941,
+      "thermal_efficiency_pct": 39.85,
+      "recommended": false
+    }
+  ]
+}
