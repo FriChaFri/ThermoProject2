@@ -18,6 +18,7 @@ Provided class-facing resources:
 - March 31, 2026 workshop Zoom recording and transcript on systems mapping
 - April 2, 2026 workshop Zoom recording and transcript on pseudocode planning
 - short assignment prompt notes for the systems map and pseudocode workshop submissions
+- `2026-04-10_ws9-ai-documentation-submission-prompt.txt` for the Workshop 9 AI documentation submission checklist
 - week 11 slides for the Project 2 introduction and Workshop 6
 - week 12 slides for Project 2 design, systems mapping, and pseudocode planning
 - `2026-04-06_ws7-ws8-screenshots/` for raw WS7 and WS8 screenshots, with `2026-04-06_ws7-ws8-screenshots.md` as the searchable companion summary

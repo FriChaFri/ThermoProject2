@@ -81,6 +81,22 @@ ok, please make a submission ready file that only has the psudocode in it.
 **What I Did With It:** I kept the full draft for reference and used the stripped-down version as the cleaner submission artifact.
 
 **Reflection:** AI was useful for quickly reshaping the same content for a different deliverable format without changing the underlying analysis logic.
+
+## Entry — 2026-04-10
+**Context:** Interpreting the newly provided WS9 submission prompt and connecting it back to the broader Project 2 AI documentation requirements.
+
+**Intent:** Process the staged WS9 prompt file, refresh the OpenAI knowledge index, and determine what the instructor is actually asking for in Workshop 9.
+
+**Prompt:**
+```
+[GPT-5 Codex]
+process the input file, embed it with openAI, (not gemini) then do a search for ws9 stuff and tell me what ws9 is actually looking for
+```
+**Response Summary:** The AI organized the WS9 prompt into course materials, rebuilt the OpenAI-only retrieval index, searched the repo for WS9 and AI-documentation context, and concluded that WS9 is asking for a compact evidence package showing how AI was used to generate code and outputs for Project 2.
+
+**What I Did With It:** I used the result to clarify that WS9 is not asking for the full final AI log by itself, but for the key ingredients that should also feed into the final AI documentation template submission.
+
+**Reflection:** AI was helpful for tying a very short assignment prompt back to the surrounding course guidance and examples. The important part was verifying the semantic-search results against the actual transcript text before deciding what the workshop deliverable meant.
  
 ## Entry — YYYY-MM-DD
 **Context:** <!---(What stage of the project were you in?)-->

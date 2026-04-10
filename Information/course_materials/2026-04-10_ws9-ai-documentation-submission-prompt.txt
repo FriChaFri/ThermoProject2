@@ -1,0 +1,12 @@
+Please submit:
+
+1. Context file(s)/provided information to AI
+
+2. Cleaned/optimized prompt (make sure to update your AI template that will be submitted with your project2)
+
+3. Explanation of what your code does
+
+4. A snippet of your AI generated code (doesn't have to be the whole thing if it's long)
+
+5. A screenshot of your outputs from running your code whether that be plots or numeric results
+
