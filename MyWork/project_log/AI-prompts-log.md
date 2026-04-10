@@ -92,23 +92,23 @@ ok, please make a submission ready file that only has the psudocode in it.
 [GPT-5 Codex]
 process the input file, embed it with openAI, (not gemini) then do a search for ws9 stuff and tell me what ws9 is actually looking for
 ```
-**Response Summary:** The AI organized the WS9 prompt into course materials, rebuilt the OpenAI-only retrieval index, searched the repo for WS9 and AI-documentation context, and concluded that WS9 is asking for a compact evidence package showing how AI was used to generate code and outputs for Project 2.
+**Response Summary:** The AI organized the WS9 prompt into course materials, rebuilt the OpenAI-only retrieval index, used meaning-based search across the repo to surface the most relevant workshop and AI-documentation sources, and concluded that WS9 is asking for a compact evidence package showing how AI was used to generate code and outputs for Project 2.
 
-**What I Did With It:** I used the result to clarify that WS9 is not asking for the full final AI log by itself, but for the key ingredients that should also feed into the final AI documentation template submission.
+**What I Did With It:** I used the result both to understand WS9 and to intentionally load the most relevant repo context into the AI workflow before asking for a plan and then an implementation pass. That clarified that WS9 is not asking for the full final AI log by itself, but for the key ingredients that should also feed into the final AI documentation template submission.
 
-**Reflection:** AI was helpful for tying a very short assignment prompt back to the surrounding course guidance and examples. The important part was verifying the semantic-search results against the actual transcript text before deciding what the workshop deliverable meant.
+**Reflection:** AI was helpful for tying a very short assignment prompt back to the surrounding course guidance and examples. A big benefit was using OpenAI embeddings plus semantic retrieval to search the repo by meaning instead of only exact keywords, then grounding the answer in the surfaced files before deciding what the workshop deliverable meant.
 
 ## Entry — 2026-04-10
-**Context:** Building the first actual Project C analysis script after completing the WS7 systems map, WS8 pseudocode, and WS9 interpretation work.
+**Context:** Building the first actual Project C analysis script after completing the WS7 systems map, WS8 pseudocode, and the earlier WS9 retrieval step that loaded the most relevant repo context.
 
-**Intent:** Use AI to turn the planned cycle-comparison workflow into a real baseline Python script, plus the supporting context, prompt, explanation, and output artifacts required for WS9.
+**Intent:** Use AI to turn the planned cycle-comparison workflow into a real baseline Python script, plus the supporting context, prompt, explanation, and output artifacts required for WS9, while keeping the workflow traceable to repo search and documentation.
 
 **Prompt:**
 ```
 [GPT-5 Codex]
 You are helping with ME 401 Project 2, Project C.
 
-I am comparing the Otto, Diesel, Brayton, and Rankine cycles for a cargo or delivery drone application. I already have a systems map and pseudocode, and now I need a real baseline Python script for Workshop 9.
+Use the repo context surfaced from the WS9 retrieval step. I am comparing the Otto, Diesel, Brayton, and Rankine cycles for a cargo or delivery drone application. I already have a systems map and pseudocode, and now I need a real baseline Python script for Workshop 9.
 
 Please write a beginner-friendly but well-structured Python script that:
 
@@ -125,20 +125,21 @@ Please write a beginner-friendly but well-structured Python script that:
 
 Important constraints:
 - Assume I am still learning Python, so clarity matters.
-- Keep dependencies minimal and standard.
 - Make the script runnable from the repo root using the local `.venv`.
-- If Rankine needs property data, use a clearly documented simplified baseline approach rather than bringing in a heavy steam-property dependency unless it is truly necessary.
+- If extra packages are needed, install them in `.venv` and include a requirements file.
+- If Rankine needs property data, use a clearly documented simplified baseline approach unless a heavier dependency is clearly worth it.
 - Add concise comments where they help explain non-obvious calculations.
+- Keep the workflow traceable enough that I can explain how AI used repo context rather than just answering from nowhere.
 
 Also provide:
 - a short explanation of what the code does
 - a representative code snippet that shows the core structure clearly
 ```
-**Response Summary:** The AI produced a baseline Project C Python workflow with one function per cycle, saved results tables, a comparison figure, a context file, an explanation, and a representative snippet for the WS9 package.
+**Response Summary:** The AI produced a baseline Project C Python workflow with one function per cycle, saved results tables, a comparison figure, a context file, an explanation, and a representative snippet for the WS9 package, using the earlier repo-search step as the grounding context.
 
-**What I Did With It:** I kept the general AI-produced workflow, but tightened the project framing, verified the formulas and assumptions, chose a simplified Rankine baseline instead of a heavier property-library dependency, added a local `requirements.txt`, and ran the script in the repo `.venv` to generate the saved table and figure outputs.
+**What I Did With It:** I kept the general AI-produced workflow, but tightened the project framing, verified the formulas and assumptions, chose a simplified Rankine baseline instead of a heavier property-library dependency, explicitly steered the agent to install the needed packages in `.venv`, added a local `requirements.txt`, and ran the script to generate the saved table and figure outputs.
 
-**Reflection:** AI was useful for accelerating the transition from planned workflow to runnable code, especially in keeping the script organized and well documented. The important limit is that the engineering assumptions still had to be checked and made explicit, particularly for the cross-cycle comparison basis and the simplified Rankine treatment.
+**Reflection:** AI was useful for accelerating the transition from repo-grounded search to planning and then runnable code, especially in keeping the script organized and well documented. The important limit is that the engineering assumptions still had to be checked and made explicit, and I still needed to steer the workflow when I wanted dependency installation handled differently.
  
 ## Entry — YYYY-MM-DD
 **Context:** <!---(What stage of the project were you in?)-->
