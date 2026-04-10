@@ -1,0 +1,5 @@
+cycle,required_working_fluid_mass_flow_kg_per_s,required_heat_input_kW,estimated_endurance_hr,estimated_range_km
+Otto,0.0639,41.5,4.31,341.6
+Diesel,0.0414,39.6,4.52,358.2
+Brayton,0.0649,55.8,3.21,254.3
+Rankine,0.0198,63.4,2.82,223.7

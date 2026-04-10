@@ -1,0 +1,5 @@
+cycle,peak_efficiency_parameter_name,peak_efficiency_parameter_value,peak_efficiency_pct,net_specific_work_at_peak_efficiency_kJ_per_kg,heat_added_at_peak_efficiency_kJ_per_kg
+Brayton,Pressure Ratio,18.0,56.21,403.5,717.7
+Diesel,Compression Ratio,24.0,67.12,720.8,1073.8
+Otto,Compression Ratio,16.0,67.01,435.6,650.0
+Rankine,Boiler Pressure (MPa),16.0,41.61,1285.5,3089.3

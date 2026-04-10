@@ -1,0 +1,7 @@
+metric,value,units
+Current Otto overall score,0.9086,normalized score
+Current Diesel overall score,0.9038,normalized score
+Thermo weight at Otto/Diesel tie,0.6834,fraction
+Otto practical score at tie,0.8111,normalized score
+Diesel practical score at tie,0.7389,normalized score
+Average 0-5 practical-rating shift needed to flip result,0.0697,rating points

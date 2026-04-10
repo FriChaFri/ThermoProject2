@@ -15,3 +15,7 @@ Current staged deliverables also include the WS9 baseline cycle-comparison outpu
 - `2026-04-10_WS9-cycle-comparison-results.json`
 - `2026-04-10_WS9-cycle-comparison-summary.png`
 - `2026-04-10_WS9-cycle-comparison-summary.svg`
+
+Final project package:
+
+- `final_project_c/` - LaTeX report, Beamer presentation, speaker notes, calendar proof, and the expanded final analysis figures/tables

@@ -3,4 +3,10 @@
 *.egg-info/
 __pycache__/
 *.pyc
+*.aux
+*.log
+*.nav
+*.out
+*.snm
+*.toc
 MyWork/knowledge/runtime/
