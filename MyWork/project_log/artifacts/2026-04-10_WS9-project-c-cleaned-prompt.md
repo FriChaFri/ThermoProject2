@@ -1,12 +1,10 @@
 # WS9 Prompt and Workflow Notes
 
-This file is meant to reflect the real WS9 prompt sequence and workflow more accurately than a single polished coding prompt.
-
 ## Actual starting prompt
 
 ```text
 [GPT-5 Codex]
-process the input file, embed it with openAI, (not gemini) then do a search for ws9 stuff and tell me what ws9 is actually looking for
+process the input ws9 file, embed it with openAI, (not gemini) then do a search for ws9 stuff and tell me what ws9 is actually looking for
 ```
 
 ## Why that first prompt mattered
@@ -37,7 +35,7 @@ My workflow is:
 5. Use that grounded context to plan and implement the next step.
 ```
 
-## More accurate implementation prompt after the retrieval step
+## implementation prompt after the retrieval step
 
 ```text
 You are helping with ME 401 Project 2, Project C.
@@ -75,5 +73,3 @@ Also provide:
 - I asked the agent to make a plan after the WS9 retrieval step.
 - I then asked the agent to implement that plan.
 - During implementation, I noticed it was heading toward a dependency-light workaround, so I explicitly steered it to install the needed packages and include a `requirements.txt`.
-
-That steering is part of the real workflow and should be documented as part of the AI collaboration process.
