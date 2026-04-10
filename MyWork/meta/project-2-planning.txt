@@ -2,25 +2,65 @@ Project 2 Planning
 
 I am completing Project C, which is the thermodynamic cycle comparison project. I am working alone, and my topic is comparing the Otto, Diesel, Brayton, and Rankine cycles for a cargo/delivery drone application.
 
-My goal is to finish the project by April 19, 2026. By that date, I will complete a technical report that compares the four cycles using a simple ideal-cycle analysis and a short discussion of practical drone constraints like weight, efficiency, and overall usefulness. I will know I completed the goal if I have a finished report with an introduction, methods, results, discussion, conclusion, 2 to 3 figures or plots, and the required AI documentation.
+My goal is to finish the project by April 19, 2026. By that date, I will complete both the technical report and a final 5-minute pitch presentation that compares the four cycles using a simple ideal-cycle analysis and a short discussion of practical drone constraints like weight, efficiency, and overall usefulness. I will know I completed the goal if I have:
+
+- a finished report with an introduction, methods, results, discussion, conclusion, 2 to 3 figures or plots, and the required AI documentation
+- a presentation deck and speaker flow that fit within 5 minutes and clearly cover the rubric categories for introduction/motivation, methods, results, reflection, visuals, and overall takeaway
 
 Steps, Time Estimates, and Deadlines
 
 1. Background research on cargo drones and the four thermodynamic cycles - 2 hours - Due April 2
 2. Define assumptions and comparison criteria for the analysis - 1 hour - Due April 4
 3. Complete ideal-cycle calculations and compare the four cycles - 3 hours - Due April 9
-4. Make 2 to 3 figures or plots for the report - 2 hours - Due April 12
-5. Write the first full report draft in Overleaf - 3 hours - Due April 16
-6. Revise the report, finalize the recommendation, and check the rubric - 2 hours - Due April 18
-7. Submit the final report, AI log, and calendar proof - 1 hour - Due April 19
+4. Make 2 to 3 figures or plots that work for both the report and the presentation - 2 hours - Due April 12
+5. Build a 5-minute presentation outline with slide-by-slide timing for intro, methods, results, reflection, and takeaway - 1.5 hours - Due April 13
+6. Write the first full report draft in Overleaf - 3 hours - Due April 16
+7. Build the first complete presentation deck with clear visuals and a concluding recommendation - 2 hours - Due April 17
+8. Rehearse the presentation, trim it to 5 minutes, and smooth transitions between sections - 1 hour - Due April 18
+9. Revise the report and presentation against the rubric, finalize the recommendation, and confirm all required materials are complete - 2 hours - Due April 18
+10. Submit the final report, presentation materials, AI log, and calendar proof - 1 hour - Due April 19
+
+Final 5-Minute Pitch Rubric Checklist
+
+1. Organization and Timing
+The presentation must be well structured, easy to follow, and fit within 5 minutes. I should rehearse with a timer and make sure transitions between slides feel smooth.
+
+2. Project Introduction and Motivation
+I need to clearly explain the project overview, why cycle selection matters for a cargo/delivery drone, and what question the project is answering.
+
+3. Methods
+I need to explain the comparison approach in language that classmates can follow. This should include the ideal-cycle framing, key assumptions, comparison criteria, and why those choices are reasonable.
+
+4. Results
+I need to summarize the main findings accurately, using the most important figures, comparisons, and recommendation rather than trying to show every calculation.
+
+5. Reflection
+I need a short section on what I learned, what was challenging, and what skills I gained through the project and the related workshop work.
+
+6. Visuals
+Slides should include clear plots, diagrams, or comparison tables that directly support the explanation. Each visual should earn its place and be readable quickly.
+
+7. Overall Takeaway and Impact
+The presentation should end with a memorable conclusion that states which cycle is the best fit for the drone application, why, and what broader insight I gained from the comparison.
+
+Presentation Build Plan for April 19 Deadline
+
+- April 10 to April 12: finalize analysis outputs and identify the 2 to 3 visuals that best tell the story
+- April 13: lock the presentation story arc and decide the slide order
+- April 14 to April 17: build slides, speaker notes, and timing targets for each section
+- April 18: rehearse, simplify crowded slides, and make sure the deck stays within 5 minutes
+- April 19: deliver or submit the final presentation package with the report and supporting documentation
 
 Possible Challenges and Mitigation Strategies
 
 1. Limited time each week
-I will avoid falling behind by breaking the project into small steps with clear due dates.
+I will avoid falling behind by breaking the project into small steps with clear due dates and by finishing the presentation outline before the final revision day.
 
 2. Making the project more complicated than it needs to be
-I will keep the analysis focused on ideal-cycle comparison and only add a short practical discussion.
+I will keep the analysis focused on ideal-cycle comparison and only add a short practical discussion, so the presentation stays understandable in 5 minutes.
 
 3. Not knowing which cycle is best at first
 I will compare the cycles using simple criteria like efficiency, weight/practicality, and fit for a cargo drone application.
+
+4. Running over time during the presentation
+I will assign a target time to each section, rehearse aloud, and cut anything that does not help the audience understand the recommendation.
