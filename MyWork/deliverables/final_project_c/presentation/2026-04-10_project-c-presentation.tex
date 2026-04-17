@@ -1,0 +1,105 @@
+\documentclass[aspectratio=169]{beamer}
+
+\usetheme{Madrid}
+\usecolortheme{seahorse}
+\setbeamertemplate{navigation symbols}{}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+
+\title{Project C: Cycle Comparison For A Cargo/Delivery Drone}
+\subtitle{Otto, Diesel, Brayton, and Rankine Screening Study}
+\author{Project 2 Final Pitch}
+\date{April 10, 2026}
+
+\begin{document}
+
+\begin{frame}
+    \titlepage
+\end{frame}
+
+\begin{frame}{Question And Scope}
+    \begin{itemize}
+        \item Project question: which thermodynamic cycle is the best fit for a cargo/delivery drone?
+        \item Compared four idealized cycles: Otto, Diesel, Brayton, and Rankine.
+        \item Goal was not a full propulsion design.
+        \item Goal was a transparent screening study with:
+        \begin{itemize}
+            \item thermal efficiency
+            \item net specific work
+            \item practical drone-fit constraints
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Method Summary}
+    \begin{columns}[T]
+        \column{0.54\textwidth}
+        \includegraphics[width=\linewidth]{../figures/2026-04-10_project-c-cycle-ts-diagrams.pdf}
+        \column{0.43\textwidth}
+        \begin{itemize}
+            \item Otto, Diesel, and Brayton used ideal air-standard models.
+            \item Rankine used idealized steam-cycle states with CoolProp water properties.
+            \item Both `T-s` and `P-v` diagram sets were generated for all four cycles.
+            \item One baseline design point per cycle, then a sensitivity sweep.
+            \item Mission proxy: 25 kW shaft power, 15 kg fuel, 22 m/s cruise.
+            \item Final recommendation blended normalized efficiency with a transparent practical-fit matrix.
+        \end{itemize}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Baseline Results}
+    \includegraphics[width=\linewidth,height=0.70\textheight,keepaspectratio]{../figures/2026-04-10_project-c-baseline-summary.pdf}
+    \vspace{0.2cm}
+    {\footnotesize Diesel led in pure efficiency at 63.1\%, but Otto stayed close at 60.2\% and moved into first once drone-integration criteria were included.}
+\end{frame}
+
+\begin{frame}{Sensitivity And Trade-Offs}
+    \begin{columns}[T]
+        \column{0.64\textwidth}
+        \includegraphics[width=\linewidth]{../figures/2026-04-10_project-c-sensitivity-sweeps.pdf}
+        \column{0.33\textwidth}
+        \begin{itemize}
+            \item Otto and Diesel both improve with compression ratio.
+            \item Brayton improves with pressure ratio, but not enough to close the drone-fit gap.
+            \item Rankine gains efficiency, but the architecture stays too heavy and complex.
+            \item The real decision becomes Otto vs. Diesel.
+        \end{itemize}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Recommendation}
+    \begin{block}{Final Choice}
+        Otto is the best balanced recommendation for this cargo/delivery drone screening study.
+    \end{block}
+
+    \begin{itemize}
+        \item Diesel still leads the 25 kW mission proxy range: 358 km vs. 342 km for Otto.
+        \item Otto wins the final screen because it is easier to package and more mature at small-engine scale.
+        \item The result is conditional: if endurance is weighted slightly more heavily, Diesel becomes the better answer.
+        \item Brayton and Rankine are informative comparisons, but neither fits the platform constraints as well.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Reflection And Takeaway}
+    \begin{itemize}
+        \item Biggest challenge: the thermodynamic leader and the integration leader were not the same cycle.
+        \item What I learned:
+        \begin{itemize}
+            \item ideal-cycle comparison is not enough by itself for system choice
+            \item mission assumptions and practical constraints can flip the answer
+        \end{itemize}
+        \item Skills gained:
+        \begin{itemize}
+            \item systems mapping and pseudocode-driven coding
+            \item LaTeX reporting and traceable AI documentation
+        \end{itemize}
+        \item Final takeaway: Otto is the best near-term balance, and Diesel is the key follow-on comparison.
+    \end{itemize}
+\end{frame}
+
+\end{document}

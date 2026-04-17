@@ -140,63 +140,83 @@ Also provide:
 **What I Did With It:** I kept the general AI-produced workflow, but tightened the project framing, verified the formulas and assumptions, chose a simplified Rankine baseline instead of a heavier property-library dependency, explicitly steered the agent to install the needed packages in `.venv`, added a local `requirements.txt`, and ran the script to generate the saved table and figure outputs.
 
 **Reflection:** AI was useful for accelerating the transition from repo-grounded search to planning and then runnable code, especially in keeping the script organized and well documented. The important limit is that the engineering assumptions still had to be checked and made explicit, and I still needed to steer the workflow when I wanted dependency installation handled differently.
- 
-## Entry — YYYY-MM-DD
-**Context:** <!---(What stage of the project were you in?)-->
 
-**Intent:** <!---(What were you trying to get from this interaction?)-->
+## Entry — 2026-04-10
+**Context:** Final project completion pass after WS7, WS8, and WS9 already existed in the repo, but the actual final report and 5-minute pitch deliverables were still missing.
 
-**Prompt:**
-```
-[model]
-
-----
-[model]
-
-----
-[model]
-
-----
-[model]
-
-----
-[model]
-
-----
-
-```
-**Response Summary:** <!---(One or two sentences on what came back.)-->
-
-**What I Did With It:** <!---(Did you use it, modify it, discard it?)-->
-
-**Reflection:** <!---(What does this interaction tell you about AI as a tool?)-->
-
-## Entry — YYYY-MM-DD
-**Context:** <!---(What stage of the project were you in?)-->
-
-**Intent:** <!---(What were you trying to get from this interaction?)-->
+**Intent:** Audit the whole repo, determine exactly what still needed to be done, finish the missing deliverables on a new branch, keep the prompt trail complete, and prepare targeted review notes for follow-up AI reviewers.
 
 **Prompt:**
 ```
-[model]
+[GPT-5 Codex]
+figure out what still needs to be done to finish this project 100%. I expect you to work for many hours, itterating and itterating untill the final result is perfect. after you believe you are done, I would like you to spawn multible sub agents to review your work and double check everything. you should think about things as you do them, and write down things you would like the sub agents to review in files so that the agents can just look at that file to figure out what you want feedback on. I want you to make a new git branch for all this. Make sure you document all AI prompting, like this prompt here.
+Do a thoughough search in the repo, and figure out what still needs doing. then go after it and finish the project completly.
 
 ----
-[model]
+[GPT-5 Codex]
+i want all report and stuff to be done in latex.
 
 ----
-[model]
-
-----
-[model]
-
-----
-[model]
-
-----
-
+[GPT-5 Codex]
+do one more pass and ensure everything is as it should be
 ```
-**Response Summary:** <!---(One or two sentences on what came back.)-->
+**Response Summary:** The AI audited the repo and assignment materials, created a new branch, documented the completion checklist and sub-agent review targets, built a new final-analysis Python script with stronger figures and tables, and produced a LaTeX report, Beamer presentation, speaker notes, calendar-proof artifact, and supporting README files. After a multi-agent review pass, it then tightened the package again by adding `P-v` diagrams, a common-output mission proxy, recommendation-robustness checks, a self-contained submission copy of the AI log, and stronger presentation reflection content.
 
-**What I Did With It:** <!---(Did you use it, modify it, discard it?)-->
+**What I Did With It:** I used the AI output as the actual completion workflow, not just as advice. I kept the old WS9 artifact for traceability, accepted the stronger final analysis package, and kept the new report/presentation pipeline tied directly to the exported figures and tables so the written deliverables stayed grounded in reproducible outputs. I also used the review-agent findings to do one more quality pass instead of stopping at the first “done” state.
 
-**Reflection:** <!---(What does this interaction tell you about AI as a tool?)-->
+**Reflection:** AI was most helpful here as a repo-scale completion partner: auditing what was missing, upgrading code, packaging the project, and then critiquing the result from multiple angles. The important limit is that the final recommendation still required judgment, especially because Otto and Diesel stayed close enough that assumptions about integration and mission emphasis could change the answer.
+
+## Entry — 2026-04-17
+**Context:** Revising the final Project C report after user feedback on awkward wording, table formatting, the Cycle Models equation paragraph, CoolProp context, baseline-assumption justification, limitations wording, AI-use honesty, and conclusion tone.
+
+**Intent:** Make the report sound more human, fix the visual/prose issue around the thermal-efficiency equation, explain why the baseline values were chosen, introduce CoolProp clearly, reduce trailing zeros in tables, and make the AI-assisted engineering section match the actual workflow described in WS10 and the prompt logs.
+
+**Prompt:**
+```
+[GPT-5 Codex]
+here is some feedback on the final report including things i want you to change.
+
+I dont like the frasing here under assumptinos section "They are
+included because the project objective is system selection, not pure textbook ranking." this is classic AI slop doing "its this, not that" and doesnt read well. rephrase this
+
+i provided an image of something that is strange to me in section 3.1, the formula seems to cut off the pragraph mid sentance and it is weird. please fix this.
+
+Also, this coolProp thing is mentioned, but not introduced. please into it somewhere.
+
+You need to go into why the numbers were chosen as a plausible first pass in section 3.1
+
+I dont like this sentance in section 3.2 "Its purpose is simply to make the recommendation logic visible instead of hiding it inside narrative prose." please change the wording of the whole paragraph to be less sensational, just stating that this is not optimized and just a transparent attempt to pick something that makes sense or something like that
+
+Many of the tables are hard to look at because of so many trailing zeros, please fix that
+
+I dont like the wording in section 5.4, "The practical-fit matrix is informed engineering judgment, not measured hardware data, so the
+Otto-Diesel split should be interpreted with visible uncertainty" please update it to sound less like how it sounds and more human. (it sounds like ai slop). in that same section it is said "These limits do not invalidate the recommendation. They define the boundary between a
+credible screening study and a true propulsion design effort." i also do not like that sentance and would like you to change it.
+
+The AI-assisted engineering and reproducibility section is not really honest, i used AI heavily and would like this section to reflect how i used it. check my recently turned in WS10 fore some more details on that, and check the logs.
+
+The last paragraph in the conclusion is very AI sounding please refrase it. it sounds kinda 4th wall break like.
+
+feel free to spawn subagents where you think would help you so that you dont get overloaded from tasks and context
+```
+**Response Summary:** The AI inspected the report source, WS10 worksheet, prompt logs, and project completion log; spawned a subagent to summarize the AI-use evidence; revised the LaTeX report sections named in the feedback; updated the analysis script so generated LaTeX tables trim trailing zeros; regenerated the report tables and analysis summary; rebuilt the final PDF; and verified the relevant PDF text output.
+
+**What I Did With It:** I used the AI revision pass to clean up the submitted report package while preserving the reproducible pipeline. The report now says AI was used heavily and describes the workflow as AI-assisted engineering management rather than minor writing help.
+
+**Reflection:** This revision was useful because it corrected tone and honesty, not just grammar. The strongest improvement was making the AI-use section match the actual process recorded in WS10 and the logs.
+
+## Entry — 2026-04-17
+**Context:** Final wording cleanup in Section 6 of the Project C report.
+
+**Intent:** Replace the phrase "treated as a black box" with a more natural sentence about traceability.
+
+**Prompt:**
+```
+[GPT-5 Codex]
+last thing, i dont like the wording in section 6 "instead of treated as a black box". this feels like AI so rewrite the last sentance.
+```
+**Response Summary:** The AI revised the final sentence of Section 6 to say that the report can be traced from assumptions to final outputs, then rebuilt the PDF.
+
+**What I Did With It:** I used the revision as the final wording cleanup for the AI-assisted engineering section.
+
+**Reflection:** Small phrasing changes matter because the report should sound like a real engineering reflection, not generic AI disclosure language.

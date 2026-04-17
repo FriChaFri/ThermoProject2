@@ -1,0 +1,82 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{enumitem}
+
+\title{Project C 5-Minute Pitch Speaker Flow}
+\author{Project 2 Final Pitch Notes}
+\date{April 10, 2026}
+
+\begin{document}
+
+\maketitle
+
+\section*{Timing Plan}
+
+\begin{tabular}{p{0.18\textwidth} p{0.12\textwidth} p{0.60\textwidth}}
+\toprule
+Slide & Target Time & Purpose \\
+\midrule
+Title & 0:20 & Introduce the project, application, and comparison scope. \\
+Question and Scope & 0:35 & Explain why cycle choice matters for a cargo/delivery drone and define the screening goal. \\
+Method Summary & 0:45 & Describe the ideal-cycle workflow, baseline points, and practical-fit matrix. \\
+Baseline Results & 1:00 & Show the main figure and highlight the Otto vs. Diesel split. \\
+Sensitivity and Trade-Offs & 0:55 & Show that the short list stays Otto vs. Diesel even after the sweep pass. \\
+Recommendation & 0:50 & State the final recommendation, the mission-range proxy result, and why the answer is conditional. \\
+Reflection and Takeaway & 0:35 & Close with concrete learning points, challenges, and next steps. \\
+\bottomrule
+\end{tabular}
+
+\section*{Speaker Notes}
+
+\subsection*{Slide 1: Title}
+
+Open with the engineering question, not just the course name. Say that the project compares four common thermodynamic cycles for a cargo/delivery drone and ends with a recommendation.
+
+\subsection*{Slide 2: Question and Scope}
+
+Explain that this is a first-pass screening study rather than a finished propulsion design. Emphasize that the platform is mass-sensitive, so the best cycle is not determined by efficiency alone.
+
+\subsection*{Slide 3: Method Summary}
+
+Walk through the four layers of the method:
+
+\begin{itemize}[leftmargin=1.5em]
+    \item ideal-cycle baseline calculations
+    \item `T-s` and `P-v` diagram generation
+    \item parameter sweep for each cycle family
+    \item common-output mission proxy plus practical-fit matrix
+\end{itemize}
+
+Remind the audience that the practical-fit matrix is transparent engineering judgment, not hidden data, and that the mission proxy is a notional comparison rather than a full aircraft design.
+
+\subsection*{Slide 4: Baseline Results}
+
+Point out four facts clearly:
+
+\begin{itemize}[leftmargin=1.5em]
+    \item Diesel leads in baseline efficiency.
+    \item Otto stays very close.
+    \item Rankine looks better in net work than in overall fit, which is why one metric alone can mislead.
+    \item The final score intentionally does not use raw net work directly across unlike cycle families.
+\end{itemize}
+
+\subsection*{Slide 5: Sensitivity and Trade-Offs}
+
+Explain that the sweep does not change the short list. Otto and Diesel remain the credible finalists. Brayton and Rankine still lag once platform constraints are considered, and the report also includes the mission-proxy range comparison that keeps Diesel in the conversation.
+
+\subsection*{Slide 6: Recommendation}
+
+Say plainly that Otto is the final recommendation for this study because it is the best balance of performance and integration simplicity. Then immediately add that Diesel still gives the best proxy range, so the answer depends on whether the mission values simplicity or endurance more strongly.
+
+\subsection*{Slide 7: Reflection and Takeaway}
+
+End by naming one challenge and one skill gain explicitly. The challenge was reconciling the thermodynamic leader with the integration leader. The skills gained were systems mapping, ideal-cycle coding, LaTeX communication, and traceable AI use. Finish with the final line: Otto is the best near-term balance, and Diesel is the most important follow-on comparison.
+
+\end{document}

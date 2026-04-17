@@ -1,0 +1,5 @@
+cycle,power_density_fit,integration_fit,thermal_management_fit,uav_maturity_fit,practical_score,practical_summary
+Brayton,3.0,2.5,2.75,2.5,0.538,"Aircraft heritage is appealing, but small simple-cycle turbines usually pay an efficiency and thermal-management penalty at drone scale."
+Diesel,3.75,3.5,3.5,3.75,0.725,"Best thermodynamic efficiency and range proxy, offset by heavier compression-ignition hardware and a tougher integration burden."
+Otto,4.25,4.25,3.75,4.25,0.825,"Strong packaging simplicity and small-engine maturity, but still slightly behind Diesel in pure thermodynamic efficiency."
+Rankine,1.0,0.75,1.0,0.75,0.175,"A closed steam loop adds boiler, condenser, pump, and fluid-management mass that is hard to justify for a cargo drone."

@@ -19,6 +19,7 @@ Provided class-facing resources:
 - April 2, 2026 workshop Zoom recording and transcript on pseudocode planning
 - short assignment prompt notes for the systems map and pseudocode workshop submissions
 - `2026-04-10_ws9-ai-documentation-submission-prompt.txt` for the Workshop 9 AI documentation submission checklist
+- `2026-04-09_ws10-presentation-planning-worksheet-and-rubric.docx` for the Workshop 10 presentation planning worksheet and embedded final pitch rubric
 - the final 5-minute pitch rubric document for the presentation deliverable due by April 19
 - week 11 slides for the Project 2 introduction and Workshop 6
 - week 12 slides for Project 2 design, systems mapping, and pseudocode planning

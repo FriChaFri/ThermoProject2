@@ -6,6 +6,7 @@ This directory holds runnable Project 2 analysis scripts that stay close to the 
 
 - `2026-04-10_ws9_cycle_comparison.py` - baseline ideal-cycle comparison for Project C used for the WS9 AI-documentation deliverable
 - outputs are written to `MyWork/deliverables/2026-04-10_WS9-cycle-comparison-*`
+- `2026-04-10_project-c-final-analysis.py` - expanded final-project analysis that generates report-ready figures, tables, and a JSON summary under `MyWork/deliverables/final_project_c/`
 
 ## Reproducibility
 
@@ -17,4 +18,5 @@ Example:
 ```bash
 .venv/bin/pip install -r MyWork/project_log/python_scripts/requirements.txt
 .venv/bin/python MyWork/project_log/python_scripts/2026-04-10_ws9_cycle_comparison.py
+.venv/bin/python MyWork/project_log/python_scripts/2026-04-10_project-c-final-analysis.py
 ```

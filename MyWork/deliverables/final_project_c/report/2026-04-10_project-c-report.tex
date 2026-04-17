@@ -1,0 +1,346 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{siunitx}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!50!black,
+    urlcolor=blue!50!black,
+    citecolor=blue!50!black
+}
+
+\setstretch{1.1}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Project C Report}
+\rhead{ME 401}
+\cfoot{\thepage}
+
+\title{
+    \vspace{-1.5cm}
+    \textbf{Ideal-Cycle Screening of Otto, Diesel, Brayton, and Rankine Systems}\\
+    \textbf{for a Cargo/Delivery Drone Application}
+}
+\author{Charles Friley \\ ME 401 Project 2}
+\date{April 10, 2026}
+
+\begin{document}
+
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+    \centering
+    {\Large Boise State University\par}
+    \vspace{0.5cm}
+    {\large ME 401: Engineering Systems and Applications\par}
+    \vspace{2.2cm}
+    {\LARGE \textbf{Ideal-Cycle Screening of Otto, Diesel, Brayton, and Rankine Systems}\par}
+    \vspace{0.35cm}
+    {\LARGE \textbf{for a Cargo/Delivery Drone Application}\par}
+    \vspace{1.8cm}
+    {\large Technical Report\par}
+    \vspace{1.2cm}
+    {\large Prepared by Charles Friley\par}
+    \vspace{0.4cm}
+    {\large Prepared for ME 401: Engineering Systems and Applications\par}
+    \vfill
+    {\large April 10, 2026\par}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+\tableofcontents
+\newpage
+
+\section*{Executive Summary}
+\addcontentsline{toc}{section}{Executive Summary}
+
+Four idealized thermodynamic cycles, Otto, Diesel, Brayton, and Rankine, are evaluated as candidate prime-mover architectures for a cargo/delivery drone. The goal is not to produce a validated propulsion design. Instead, the central engineering question is which cycle family appears most suitable after combining first-pass thermodynamic performance with the operating constraints that matter most for a drone platform: packaging simplicity, small-scale integration, thermal-management burden, practical maturity, and a common mission proxy \cite{project2doc}.
+
+The screening uses four layers of evidence. First, a baseline comparison quantifies thermal efficiency, heat input, and net specific work at one representative design point per cycle. Second, \(T-s\) and \(P-v\) diagrams anchor the cycle-state comparisons. Third, a notional mission proxy converts each baseline result into common-output quantities: the heat input, working-fluid flow, endurance, and operating range required to support a \SI{25}{kW} shaft-power mission. Fourth, a transparent practical-fit matrix captures the application-specific trade-offs that pure ideal-cycle numbers miss.
+
+At the baseline points used here, Diesel produces the highest thermal efficiency at \textbf{63.1\%}, while Otto follows closely at \textbf{60.2\%}. Under the mission proxy, Diesel also produces the longest estimated range at \textbf{358 km}, compared with Otto at \textbf{342 km}. When normalized efficiency is blended with the practical-fit matrix, \textbf{Otto becomes the best-balanced recommendation} with an overall screening score of \textbf{0.909}, just ahead of Diesel at \textbf{0.904}. The result is intentionally framed as conditional rather than absolute: Diesel is the thermodynamic and endurance leader, while Otto remains the strongest near-term integration choice for a mass-sensitive drone.
+
+\section{Introduction}
+
+\subsection{Motivation and Project Question}
+
+Project C requires a comparison of Otto, Diesel, Brayton, and Rankine cycles for a real-world application, followed by a justified recommendation \cite{project2doc}. The selected application is a cargo/delivery drone. That choice creates a useful engineering tension: the best thermodynamic cycle on paper is not automatically the best cycle for a mass-sensitive aircraft platform.
+
+The central question for the project is:
+
+\begin{quote}
+Which idealized thermodynamic cycle offers the best overall fit for a cargo/delivery drone once thermal efficiency, common-output mission performance, and real platform constraints are considered together?
+\end{quote}
+
+That framing keeps the analysis focused. Propeller modeling, battery hybridization, emissions, and detailed engine mass breakdowns are outside the scope. The work is a first-pass screening study intended to identify the most credible cycle family and the most important trade-offs to carry into later design work.
+
+\subsection{Why Cycle Choice Matters Here}
+
+Cargo and delivery drones live under unusually tight integration constraints. Every propulsion choice affects payload fraction, endurance, cooling requirements, part-count, throttle behavior, and the amount of system complexity the aircraft must carry. A screening study is therefore useful even when the cycles are idealized. It creates a structured way to compare high-level options before committing effort to a more detailed propulsion design.
+
+\section{System Framing and Scope}
+
+\subsection{Application Definition}
+
+The application is a generic cargo/delivery drone that needs enough power density to lift payload, enough endurance to justify a thermal cycle over a purely battery-electric configuration, and enough packaging simplicity to remain credible as an aircraft system. That combination pushes the analysis toward three evaluation lenses:
+
+\begin{enumerate}[label=\arabic*.]
+    \item \textbf{Thermodynamic performance}: thermal efficiency, heat input, and net specific work.
+    \item \textbf{Integration practicality}: packaging burden, thermal-management burden, and perceived suitability at drone scale.
+    \item \textbf{Mission usefulness}: a common-output endurance and range proxy for a notional drone mission.
+    \item \textbf{Decision quality}: whether a recommendation stays transparent about the assumptions that make it possible.
+\end{enumerate}
+
+\subsection{Explicit Assumptions}
+
+The computational model is intentionally idealized and transparent. The key assumptions are:
+
+\begin{itemize}[leftmargin=1.5em]
+    \item Otto, Diesel, and Brayton are modeled as ideal air-standard cycles with constant specific heats.
+    \item Rankine uses an idealized steam cycle with water properties from \texttt{CoolProp}, an open-source property library that returns water/steam enthalpy, entropy, and quality values from thermodynamic states \cite{coolprop}.
+    \item Each cycle is first compared at one representative baseline design point.
+    \item A parameter sweep then varies one main design variable per cycle:
+    compression ratio for Otto and Diesel, pressure ratio for Brayton, and boiler pressure for Rankine.
+    \item A common mission proxy assumes \SI{25}{kW} shaft power, \SI{15}{kg} onboard fuel, fuel energy content of \SI{43}{MJ/kg}, and a cruise speed of \SI{22}{m/s}.
+    \item Practical-fit scores are transparent engineering-judgment values, not measured data. They keep the system-selection tradeoffs visible alongside the ideal-cycle calculations.
+\end{itemize}
+
+\subsection{Boundary of Claims}
+
+The analysis does \textit{not} claim to be a validated propulsion design, a structural aircraft integration model, or a final engine-sizing study. It also does not include propulsor efficiency, transient response, emissions, noise, cost, detailed component mass estimates, or a battery hybrid architecture. Those omissions are acceptable for a screening exercise, but they still matter when interpreting the recommendation.
+
+\section{Methodology}
+
+\subsection{Cycle Models}
+
+All four cycles were evaluated in Python using one function block per cycle. The main efficiency metric is thermal efficiency:
+\[
+\eta_{th} = \frac{W_{net}}{Q_{in}},
+\]
+The other reported metrics are net specific work and heat added per unit mass. Otto, Diesel, and Brayton use standard ideal-cycle state relations with fixed air-standard constants. For the Rankine case, the code calls \texttt{CoolProp}, an open-source thermophysical-property library, to calculate water/steam states such as enthalpy, entropy, and turbine-exit quality \cite{coolprop}. Raw net specific work is reported, but it is \textit{not} used directly in the cross-cycle score because the baseline heat-addition constraints are not identical across the four cycle families.
+
+The baseline design points were selected as plausible first-pass values for a screening comparison. They are meant to sit in reasonable textbook or small-engine ranges while avoiding extreme conditions that would need detailed materials, component, and cooling design before they could be defended. The values also keep the four cycles simple enough to compare with one common workflow:
+
+\begin{itemize}[leftmargin=1.5em]
+    \item Otto: compression ratio \(r = 10\), heat addition \(q_{in} = 650\) kJ/kg. This is a reasonable spark-ignition reference point for a small piston-engine concept without pushing into a highly aggressive compression ratio.
+    \item Diesel: compression ratio \(r = 18\), cutoff ratio \(r_c = 2.0\). This represents a high-compression compression-ignition case with enough heat addition to show the Diesel advantage without trying to size a specific engine.
+    \item Brayton: pressure ratio \(r_p = 8\), turbine inlet temperature \(T_3 = 1400\) K. This is a moderate simple-cycle gas-turbine point that is useful for comparison at small scale.
+    \item Rankine: boiler pressure \(P_{high} = 8\) MPa, condenser pressure \(P_{low} = 10\) kPa, turbine inlet temperature \(T_3 = 773.15\) K. These values resemble a conventional superheated steam-cycle example, which makes Rankine comparable as a reference architecture even though the hardware would be difficult to package on a drone.
+\end{itemize}
+
+\subsection{Practical-Fit Matrix}
+
+Pure efficiency alone is not enough for this application. A practical-fit matrix adds four criteria:
+
+\begin{itemize}[leftmargin=1.5em]
+    \item power density fit
+    \item integration fit
+    \item thermal-management fit
+    \item UAV maturity fit
+\end{itemize}
+
+Each criterion is scored on a \(0\) to \(5\) scale and normalized to a \(0\) to \(1\) practical score. The practical score is then blended with a normalized efficiency score to create a decision-support number:
+
+\[
+\text{Overall Score} = 0.65 \cdot \text{Thermo Score} + 0.35 \cdot \text{Practical Score}
+\]
+
+where
+\[
+\text{Thermo Score} = \frac{\eta}{\eta_{max}}.
+\]
+
+This scoring setup is a transparent screening aid. The weights and practical ratings are stated directly so a later study could adjust them and see how the recommendation changes. Net specific work and mission-proxy results are reported separately, while the cross-cycle score is anchored to normalized efficiency plus explicit practical-fit judgments instead of unlike raw work outputs.
+
+\subsection{Sensitivity, Diagrams, and Mission Proxy}
+
+After the baseline comparison, a parameter sweep varies one main design variable for each cycle across a bounded design range. The sweep is used as a sensitivity study, not as a final constrained optimization. The workflow also generates \(T-s\) and \(P-v\) diagrams for the compared cycle families, then computes a common-output mission proxy for the notional \SI{25}{kW} drone mission. That proxy makes it possible to compare heat input, endurance, and estimated range on the same application basis even when the underlying working fluids and heat-addition assumptions differ.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth]{../figures/2026-04-10_project-c-cycle-ts-diagrams.pdf}
+    \caption{Idealized cycle-state diagrams used to anchor the comparison workflow. Otto, Diesel, and Brayton are constant-specific-heat schematics. Rankine uses CoolProp water properties for the baseline steam cycle.}
+    \label{fig:ts}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth]{../figures/2026-04-10_project-c-cycle-pv-diagrams.pdf}
+    \caption{Idealized \(P-v\) diagrams for the compared cycles. Otto, Diesel, and Brayton are shown in relative coordinates, while Rankine uses baseline water-property state points on log-scaled axes.}
+    \label{fig:pv}
+\end{figure}
+
+\section{Results}
+
+\subsection{Baseline Comparison}
+
+Table~\ref{tab:baseline} and Figure~\ref{fig:baseline-summary} show the core baseline comparison. Diesel leads the group in thermal efficiency at \(63.1\%\), followed closely by Otto at \(60.2\%\). Brayton and Rankine fall well behind in efficiency for the selected baseline points. Rankine produces the highest net specific work, but that is not enough to overcome its integration burden or its very wet turbine exit state at the baseline condition.
+
+\begin{table}[H]
+    \centering
+    \caption{Baseline thermodynamic comparison results.}
+    \label{tab:baseline}
+    \small
+    \input{../tables/2026-04-10_project-c-baseline-results.tex}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Application-specific practical screening matrix for the cargo/delivery drone case.}
+    \label{tab:practical}
+    \small
+    \input{../tables/2026-04-10_project-c-practical-screening.tex}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth]{../figures/2026-04-10_project-c-baseline-summary.pdf}
+    \caption{Baseline thermodynamic comparison and tradeoff map. The bottom panel shows the overall screening score built from normalized efficiency and the practical-fit matrix.}
+    \label{fig:baseline-summary}
+\end{figure}
+
+The most important result in Figure~\ref{fig:baseline-summary} is the \textbf{narrow Otto--Diesel split}. Otto wins the screening score only because its practical-fit advantages barely outweigh Diesel's thermodynamic advantage. The margin is about \(0.005\), so the conclusion should be interpreted as a balanced recommendation rather than a decisive knockout.
+
+\subsection{Mission Proxy For A Common Output Requirement}
+
+The baseline results can also be translated into a common-output application proxy. Table~\ref{tab:mission} and Figure~\ref{fig:mission} assume a notional \SI{25}{kW} shaft-power requirement, \SI{15}{kg} onboard fuel, fuel energy content of \SI{43}{MJ/kg}, and a cruise speed of \SI{22}{m/s}. That calculation is not a full aircraft range model, but it does make the cross-cycle comparison more application-facing than efficiency alone.
+
+\begin{table}[H]
+    \centering
+    \caption{Mission proxy results for the common \SI{25}{kW} drone-output assumption.}
+    \label{tab:mission}
+    \small
+    \resizebox{\textwidth}{!}{\input{../tables/2026-04-10_project-c-mission-proxy.tex}}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth]{../figures/2026-04-10_project-c-mission-proxy.pdf}
+    \caption{Common-output mission proxy used to compare heat-input burden and estimated range on the same notional drone mission basis.}
+    \label{fig:mission}
+\end{figure}
+
+The mission proxy reinforces the Diesel-versus-Otto short list. Diesel gives the best range estimate at \textbf{358 km}, while Otto follows closely at \textbf{342 km}. Brayton and Rankine require much larger heat-input rates for the same output requirement, so their proxy range falls off quickly despite the ideal-cycle nature of the analysis.
+
+\subsection{Sensitivity Trends}
+
+The sweep results show how the comparison would shift if the baseline design points were adjusted. Table~\ref{tab:sweep-summary} summarizes the highest-efficiency point within each sweep range, while Figure~\ref{fig:sensitivity} shows the full trend curves.
+
+\begin{table}[H]
+    \centering
+    \caption{Within-cycle sweep summary. These are peak-efficiency points inside the chosen sweep ranges, not a fully constrained optimization result.}
+    \label{tab:sweep-summary}
+    \small
+    \resizebox{\textwidth}{!}{\input{../tables/2026-04-10_project-c-sweep-summary.tex}}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../figures/2026-04-10_project-c-sensitivity-sweeps.pdf}
+    \caption{Sensitivity sweep for each cycle's main design variable. The diamond marks the highest-efficiency point in each plotted range.}
+    \label{fig:sensitivity}
+\end{figure}
+
+Several trends are worth highlighting:
+
+\begin{itemize}[leftmargin=1.5em]
+    \item Otto and Diesel both benefit strongly from higher compression ratio within the selected ranges.
+    \item For Diesel specifically, the fixed-cutoff sweep also increases heat addition as compression ratio rises, so the plotted trend should be read as a coupled sensitivity under that modeling choice rather than a pure single-variable causality claim.
+    \item Brayton improves with pressure ratio, but its baseline and swept performance still do not recover the practical penalties associated with a small simple-cycle turbine.
+    \item Rankine gains modest efficiency with increasing boiler pressure, yet the architecture remains difficult to justify for a drone even when the thermodynamic trend improves.
+\end{itemize}
+
+The sweep also explains why Otto and Diesel remain the only credible finalists. Brayton does not close the efficiency gap enough, and Rankine never sheds its packaging penalty. The sensitivity trends therefore strengthen, rather than weaken, the baseline short list.
+
+\section{Discussion and Trade-Offs}
+
+\subsection{Why Otto Is Recommended}
+
+\textbf{Otto} is recommended for this specific cargo/delivery drone framing because it gives the strongest combined fit. Diesel has the better thermodynamic numbers and clearly wins both the thermal-efficiency metric and the range proxy. Otto wins the overall screening because its practical advantages are large enough to offset that smaller performance penalty in a first-pass aircraft integration problem.
+
+Three points make that choice defensible:
+
+\begin{enumerate}[label=\arabic*.]
+    \item \textbf{The thermodynamic gap is real but not dominant.} Diesel exceeds Otto by roughly three efficiency points at the baseline and delivers the longest mission-proxy range, but both are far ahead of Brayton and Rankine.
+    \item \textbf{The practical gap points the opposite direction.} Otto is easier to package, lighter in concept, and more mature in small-engine form factors.
+    \item \textbf{The Otto selection is conditional.} Otto is the best-balanced integration answer for this mission framing, not a claim that Diesel is inferior in pure performance.
+\end{enumerate}
+
+\subsection{Why Diesel Remains The Main Alternative}
+
+If the mission emphasis shifted even slightly toward endurance and away from integration simplicity, Diesel would become the preferred answer. Table~\ref{tab:robustness} shows that the Otto--Diesel tie occurs when the thermodynamic term is weighted at about \(68.3\%\) of the total score rather than the current \(65\%\). It also shows that only a small shift in the practical ratings would erase Otto's lead. The result points to a narrow, mission-dependent conclusion:
+
+\begin{table}[H]
+    \centering
+    \caption{Robustness checks for the Otto--Diesel recommendation split.}
+    \label{tab:robustness}
+    \small
+    \input{../tables/2026-04-10_project-c-robustness-summary.tex}
+\end{table}
+
+\begin{quote}
+Otto is the best balanced \textit{screening recommendation}, while Diesel is the best \textit{thermodynamic and endurance-focused alternative} and should remain in scope for any follow-on study that prioritizes range.
+\end{quote}
+
+\subsection{Why Brayton and Rankine Fall Away}
+
+Brayton remains attractive in an aerospace sense, but the small simple-cycle case used here still suffers from weak baseline efficiency and a difficult thermal-management story. Rankine performs better thermodynamically than its practical reputation might suggest, especially in net specific work, but the required boiler, condenser, pump, and fluid loop create too much system burden for a drone-scale platform. The baseline Rankine case also exits the turbine with a wet quality of roughly \(x_4 = 0.81\), which would raise blade-moisture concerns in a real turbine system even before the packaging problem is solved.
+
+\subsection{Limitations}
+
+The main limitations are straightforward:
+
+\begin{itemize}[leftmargin=1.5em]
+    \item The air-standard models use constant specific heats and idealized processes.
+    \item The practical-fit matrix uses engineering judgment rather than measured hardware data. The Otto lead over Diesel is small enough that different mass, packaging, or endurance assumptions could change the result.
+    \item The mission proxy is a notional equal-output comparison, not a detailed aircraft energy model.
+    \item The analysis ignores emissions, noise, propulsor efficiency, throttle transients, fuel storage details, and aircraft structural integration.
+    \item The Rankine cycle remains a screening model even with CoolProp property calculations, and the wet turbine exit would need correction in real design work.
+\end{itemize}
+
+These limits matter because they point to the next level of work: a real propulsion sizing study with component mass, cooling, propeller efficiency, fuel storage, and uncertainty included.
+
+\section{AI-Assisted Engineering and Reproducibility}
+
+AI was used heavily throughout this project. I used it to recover course and workshop context, organize the repository, interpret assignment requirements, draft the WS7 systems map and WS8 pseudocode, build and revise Python scripts, generate report figures and tables, draft report and presentation material, and run review passes on the finished package. I also experimented with embedding-based search so the AI could retrieve relevant course material and project files without loading the whole repository into one conversation.
+
+The workflow felt like directing an AI-assisted engineering team. My role was to set the project scope, choose and approve assumptions, ask for code and document drafts, check formulas and outputs, identify weak wording or formatting problems, and decide what recommendation made engineering sense. The Python workflow generates the figure and table artifacts from the stated assumptions, and the prompt log, scripts, exported artifacts, and LaTeX source are preserved together so the report can be traced from assumptions to final outputs.
+
+\section{Conclusions}
+
+Four common thermodynamic cycles were compared for a cargo/delivery drone. \textbf{Otto is the best balanced first-pass recommendation}, with \textbf{Diesel as the main endurance-focused alternative}. Diesel leads in efficiency and mission-proxy range, but Otto remains the cleaner near-term integration choice once packaging and small-engine maturity are accounted for. Brayton and Rankine remain valuable reference points, but neither survives the combined screening process as convincingly as the two reciprocating-engine cycles.
+
+A useful lesson from the project is that the result is easier to defend when the assumptions, code, tables, figures, and AI prompt history stay connected. Otto only edges out Diesel by a small margin, so the traceable workflow matters: it shows where the numbers came from, why the practical scores mattered, and what a follow-on propulsion design would need to check next.
+
+\begin{thebibliography}{9}
+
+\bibitem{project2doc}
+M. Hewes,
+\textit{Project 2: Overview and Instructions},
+ME 401 course document, Boise State University, 2026.
+
+\bibitem{coolprop}
+I. H. Bell, J. Wronski, S. Quoilin, and V. Lemort,
+\textit{CoolProp: An Open-Source Reference-Quality Thermophysical Property Library},
+Industrial \& Engineering Chemistry Research, vol. 53, no. 6, pp. 2498--2508, 2014.
+
+\end{thebibliography}
+
+\end{document}
