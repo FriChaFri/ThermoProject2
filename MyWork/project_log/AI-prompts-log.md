@@ -204,3 +204,19 @@ feel free to spawn subagents where you think would help you so that you dont get
 **What I Did With It:** I used the AI revision pass to clean up the submitted report package while preserving the reproducible pipeline. The report now says AI was used heavily and describes the workflow as AI-assisted engineering management rather than minor writing help.
 
 **Reflection:** This revision was useful because it corrected tone and honesty, not just grammar. The strongest improvement was making the AI-use section match the actual process recorded in WS10 and the logs.
+
+## Entry — 2026-04-17
+**Context:** Final wording cleanup in Section 6 of the Project C report.
+
+**Intent:** Replace the phrase "treated as a black box" with a more natural sentence about traceability.
+
+**Prompt:**
+```
+[GPT-5 Codex]
+last thing, i dont like the wording in section 6 "instead of treated as a black box". this feels like AI so rewrite the last sentance.
+```
+**Response Summary:** The AI revised the final sentence of Section 6 to say that the report can be traced from assumptions to final outputs, then rebuilt the PDF.
+
+**What I Did With It:** I used the revision as the final wording cleanup for the AI-assisted engineering section.
+
+**Reflection:** Small phrasing changes matter because the report should sound like a real engineering reflection, not generic AI disclosure language.
