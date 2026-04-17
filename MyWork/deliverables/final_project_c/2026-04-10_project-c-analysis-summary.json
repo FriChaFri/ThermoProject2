@@ -478,17 +478,17 @@
   ],
   "robustness_summary": [
     {
-      "metric": "Current Otto overall score",
+      "metric": "Otto overall score",
       "value": 0.9086316167118316,
       "units": "normalized score"
     },
     {
-      "metric": "Current Diesel overall score",
+      "metric": "Diesel overall score",
       "value": 0.90375,
       "units": "normalized score"
     },
     {
-      "metric": "Thermo weight at Otto/Diesel tie",
+      "metric": "Thermo weight at tie",
       "value": 0.6833589654596796,
       "units": "fraction"
     },
@@ -503,7 +503,7 @@
       "units": "normalized score"
     },
     {
-      "metric": "Average 0-5 practical-rating shift needed to flip result",
+      "metric": "Avg. 0-5 rating shift to flip result",
       "value": 0.06973738159759324,
       "units": "rating points"
     }

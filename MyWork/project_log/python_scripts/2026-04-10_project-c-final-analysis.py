@@ -168,6 +168,11 @@ def pretty_parameter_name(name: str) -> str:
     }.get(name, name.replace("_", " ").title())
 
 
+def latex_float(value: float) -> str:
+    trimmed = f"{value:.4f}".rstrip("0").rstrip(".")
+    return "0" if trimmed == "-0" else trimmed
+
+
 def air_gas_constant() -> float:
     return AIR_STANDARD["cp_kJ_per_kgK"] - AIR_STANDARD["cv_kJ_per_kgK"]
 
@@ -468,17 +473,17 @@ def build_robustness_summary(baseline_df: pd.DataFrame) -> pd.DataFrame:
 
     rows = [
         {
-            "metric": "Current Otto overall score",
+            "metric": "Otto overall score",
             "value": float(otto["overall_score"]),
             "units": "normalized score",
         },
         {
-            "metric": "Current Diesel overall score",
+            "metric": "Diesel overall score",
             "value": float(diesel["overall_score"]),
             "units": "normalized score",
         },
         {
-            "metric": "Thermo weight at Otto/Diesel tie",
+            "metric": "Thermo weight at tie",
             "value": float(thermo_weight_tie),
             "units": "fraction",
         },
@@ -493,7 +498,7 @@ def build_robustness_summary(baseline_df: pd.DataFrame) -> pd.DataFrame:
             "units": "normalized score",
         },
         {
-            "metric": "Average 0-5 practical-rating shift needed to flip result",
+            "metric": "Avg. 0-5 rating shift to flip result",
             "value": float(normalized_practical_shift * 5.0),
             "units": "rating points",
         },
@@ -594,7 +599,7 @@ def export_tables(
                 "overall_score": "Overall Score",
             }
         )
-        .to_latex(index=False, escape=False)
+        .to_latex(index=False, escape=False, float_format=latex_float)
     )
 
     mission_tex.write_text(
@@ -606,7 +611,7 @@ def export_tables(
                 "estimated_endurance_hr": "Endurance (hr)",
                 "estimated_range_km": "Range (km)",
             }
-        ).to_latex(index=False, escape=False)
+        ).to_latex(index=False, escape=False, float_format=latex_float)
     )
 
     practical_tex.write_text(
@@ -630,7 +635,7 @@ def export_tables(
                 "practical_score": "Normalized Score",
             }
         )
-        .to_latex(index=False, escape=False)
+        .to_latex(index=False, escape=False, float_format=latex_float)
     )
 
     sweep_summary_tex.write_text(
@@ -643,7 +648,7 @@ def export_tables(
                 "net_specific_work_at_peak_efficiency_kJ_per_kg": "Net Work (kJ/kg)",
                 "heat_added_at_peak_efficiency_kJ_per_kg": "Heat Added (kJ/kg)",
             }
-        ).to_latex(index=False, escape=False)
+        ).to_latex(index=False, escape=False, float_format=latex_float)
     )
 
     robustness_tex.write_text(
@@ -653,7 +658,7 @@ def export_tables(
                 "value": "Value",
                 "units": "Units",
             }
-        ).to_latex(index=False, escape=False)
+        ).to_latex(index=False, escape=False, float_format=latex_float)
     )
 
     return {

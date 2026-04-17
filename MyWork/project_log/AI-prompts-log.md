@@ -165,3 +165,42 @@ do one more pass and ensure everything is as it should be
 **What I Did With It:** I used the AI output as the actual completion workflow, not just as advice. I kept the old WS9 artifact for traceability, accepted the stronger final analysis package, and kept the new report/presentation pipeline tied directly to the exported figures and tables so the written deliverables stayed grounded in reproducible outputs. I also used the review-agent findings to do one more quality pass instead of stopping at the first “done” state.
 
 **Reflection:** AI was most helpful here as a repo-scale completion partner: auditing what was missing, upgrading code, packaging the project, and then critiquing the result from multiple angles. The important limit is that the final recommendation still required judgment, especially because Otto and Diesel stayed close enough that assumptions about integration and mission emphasis could change the answer.
+
+## Entry — 2026-04-17
+**Context:** Revising the final Project C report after user feedback on awkward wording, table formatting, the Cycle Models equation paragraph, CoolProp context, baseline-assumption justification, limitations wording, AI-use honesty, and conclusion tone.
+
+**Intent:** Make the report sound more human, fix the visual/prose issue around the thermal-efficiency equation, explain why the baseline values were chosen, introduce CoolProp clearly, reduce trailing zeros in tables, and make the AI-assisted engineering section match the actual workflow described in WS10 and the prompt logs.
+
+**Prompt:**
+```
+[GPT-5 Codex]
+here is some feedback on the final report including things i want you to change.
+
+I dont like the frasing here under assumptinos section "They are
+included because the project objective is system selection, not pure textbook ranking." this is classic AI slop doing "its this, not that" and doesnt read well. rephrase this
+
+i provided an image of something that is strange to me in section 3.1, the formula seems to cut off the pragraph mid sentance and it is weird. please fix this.
+
+Also, this coolProp thing is mentioned, but not introduced. please into it somewhere.
+
+You need to go into why the numbers were chosen as a plausible first pass in section 3.1
+
+I dont like this sentance in section 3.2 "Its purpose is simply to make the recommendation logic visible instead of hiding it inside narrative prose." please change the wording of the whole paragraph to be less sensational, just stating that this is not optimized and just a transparent attempt to pick something that makes sense or something like that
+
+Many of the tables are hard to look at because of so many trailing zeros, please fix that
+
+I dont like the wording in section 5.4, "The practical-fit matrix is informed engineering judgment, not measured hardware data, so the
+Otto-Diesel split should be interpreted with visible uncertainty" please update it to sound less like how it sounds and more human. (it sounds like ai slop). in that same section it is said "These limits do not invalidate the recommendation. They define the boundary between a
+credible screening study and a true propulsion design effort." i also do not like that sentance and would like you to change it.
+
+The AI-assisted engineering and reproducibility section is not really honest, i used AI heavily and would like this section to reflect how i used it. check my recently turned in WS10 fore some more details on that, and check the logs.
+
+The last paragraph in the conclusion is very AI sounding please refrase it. it sounds kinda 4th wall break like.
+
+feel free to spawn subagents where you think would help you so that you dont get overloaded from tasks and context
+```
+**Response Summary:** The AI inspected the report source, WS10 worksheet, prompt logs, and project completion log; spawned a subagent to summarize the AI-use evidence; revised the LaTeX report sections named in the feedback; updated the analysis script so generated LaTeX tables trim trailing zeros; regenerated the report tables and analysis summary; rebuilt the final PDF; and verified the relevant PDF text output.
+
+**What I Did With It:** I used the AI revision pass to clean up the submitted report package while preserving the reproducible pipeline. The report now says AI was used heavily and describes the workflow as AI-assisted engineering management rather than minor writing help.
+
+**Reflection:** This revision was useful because it corrected tone and honesty, not just grammar. The strongest improvement was making the AI-use section match the actual process recorded in WS10 and the logs.
