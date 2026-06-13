@@ -11,6 +11,7 @@ from .corpus import (
     TextChunk,
     build_manifest,
     build_text_chunks,
+    chunk_text,
     discover_image_sources,
     discover_video_sources,
     hash_file,
@@ -20,7 +21,21 @@ from .index_store import IndexRecord, LocalIndex, SearchHit
 from .media import segment_video
 from .powerpoint import render_slide_images
 
-ProviderName = Literal["openai", "gemini", "qwen3-current", "qwen3-large", "qwen3-full", "qwen3-all", "all"]
+ProviderName = Literal[
+    "openai",
+    "openai-current",
+    "openai-large",
+    "openai-full",
+    "openai-all",
+    "gemini",
+    "qwen3-current",
+    "qwen3-large",
+    "qwen3-full",
+    "qwen3-all",
+    "all",
+]
+
+OpenAIProviderName = Literal["openai", "openai-current", "openai-large", "openai-full"]
 
 QWEN3_PROFILES: dict[str, ChunkProfile] = {
     "qwen3-current": "current",
@@ -33,6 +48,20 @@ QWEN3_COLLECTIONS = {
     "qwen3-large": "qwen3_large_text",
     "qwen3-full": "qwen3_full_text",
 }
+
+OPENAI_PROFILES: dict[str, ChunkProfile] = {
+    "openai-current": "current",
+    "openai-large": "large",
+    "openai-full": "full",
+}
+
+OPENAI_COLLECTIONS = {
+    "openai-current": "openai_current_text",
+    "openai-large": "openai_large_text",
+    "openai-full": "openai_full_text",
+}
+
+OPENAI_FULL_SAFE_CHARS = 12000
 
 
 @dataclass
@@ -59,11 +88,19 @@ def sync_provider(settings: Settings, provider: ProviderName) -> dict:
                 sync_provider(settings, "qwen3-full"),
             ]
         }
+    if provider == "openai-all":
+        return {
+            "providers": [
+                sync_provider(settings, "openai-current"),
+                sync_provider(settings, "openai-large"),
+                sync_provider(settings, "openai-full"),
+            ]
+        }
     manifest = build_manifest(settings)
     index = LocalIndex(settings)
     index.reset_provider(provider)
-    if provider == "openai":
-        summary = _sync_openai(settings, index, manifest)
+    if provider in ("openai", *OPENAI_PROFILES):
+        summary = _sync_openai(settings, index, manifest, provider)
     elif provider == "gemini":
         summary = _sync_gemini(settings, index, manifest)
     elif provider in QWEN3_PROFILES:
@@ -88,20 +125,31 @@ def _record_path_id(path: str) -> str:
     return hashlib.sha256(path.encode("utf-8")).hexdigest()[:12]
 
 
-def _sync_openai(settings: Settings, index: LocalIndex, manifest: list) -> SyncSummary:
+def _normalize_openai_provider(provider: OpenAIProviderName) -> Literal["openai-current", "openai-large", "openai-full"]:
+    return "openai-current" if provider == "openai" else provider
+
+
+def _sync_openai(settings: Settings, index: LocalIndex, manifest: list, provider: OpenAIProviderName) -> SyncSummary:
+    provider_name = _normalize_openai_provider(provider)
     embedder = OpenAIEmbedder(settings)
-    text_chunks = build_text_chunks(settings, manifest)
+    text_chunks = _build_openai_text_chunks(settings, manifest, provider_name)
+    collection = OPENAI_COLLECTIONS[provider_name]
     total = 0
     for batch in _batched(text_chunks, 32):
-        embeddings = embedder.embed_texts([item.text for item in batch])
+        embeddings = embedder.embed_texts([item.text for item, _strategy in batch])
         records = [
             IndexRecord(
-                record_id=f"openai:text:{item.sha256}:{item.chunk_index:04d}",
+                record_id=(
+                    f"{provider_name}:text:{item.sha256}:"
+                    f"{_record_path_id(item.relative_path)}:{item.chunk_index:04d}"
+                ),
                 document=item.text,
                 embedding=embedding,
                 metadata={
-                    "provider": "openai",
+                    "provider": provider_name,
                     "modality": "text",
+                    "chunk_profile": OPENAI_PROFILES[provider_name],
+                    "chunk_strategy": strategy,
                     "source_path": item.relative_path,
                     "source_type": item.source_type,
                     "title": item.title,
@@ -109,10 +157,45 @@ def _sync_openai(settings: Settings, index: LocalIndex, manifest: list) -> SyncS
                     "sha256": item.sha256,
                 },
             )
-            for item, embedding in zip(batch, embeddings, strict=True)
+            for (item, strategy), embedding in zip(batch, embeddings, strict=True)
         ]
-        total += index.upsert_records("openai_text", records)
-    return SyncSummary(provider="openai", text_records=total, image_records=0, video_records=0)
+        total += index.upsert_records(collection, records)
+    return SyncSummary(provider=provider, text_records=total, image_records=0, video_records=0)
+
+
+def _build_openai_text_chunks(
+    settings: Settings,
+    manifest: list,
+    provider_name: Literal["openai-current", "openai-large", "openai-full"],
+) -> list[tuple[TextChunk, str]]:
+    profile = OPENAI_PROFILES[provider_name]
+    chunks = build_text_chunks(settings, manifest, profile=profile)
+    if provider_name != "openai-full":
+        return [(chunk, profile) for chunk in chunks]
+
+    safe_chunks: list[tuple[TextChunk, str]] = []
+    for chunk in chunks:
+        if len(chunk.text) <= OPENAI_FULL_SAFE_CHARS:
+            safe_chunks.append((chunk, "full_document"))
+            continue
+        for index, text in enumerate(
+            chunk_text(chunk.text, chunk_size=OPENAI_FULL_SAFE_CHARS, overlap=600),
+            start=1,
+        ):
+            safe_chunks.append(
+                (
+                    TextChunk(
+                        relative_path=chunk.relative_path,
+                        source_type=chunk.source_type,
+                        title=chunk.title,
+                        sha256=chunk.sha256,
+                        chunk_index=index,
+                        text=text,
+                    ),
+                    "openai_full_oversize_split",
+                )
+            )
+    return safe_chunks
 
 
 def _sync_gemini(settings: Settings, index: LocalIndex, manifest: list) -> SyncSummary:
@@ -260,11 +343,20 @@ def search(settings: Settings, query: str, provider: ProviderName = "openai", li
     if provider == "all" or compare:
         return {
             "query": query,
-            "openai_results": _search_provider(settings, "openai", query, limit),
+            "openai_current_results": _search_provider(settings, "openai-current", query, limit),
+            "openai_large_results": _search_provider(settings, "openai-large", query, limit),
+            "openai_full_results": _search_provider(settings, "openai-full", query, limit),
             "gemini_results": _search_provider(settings, "gemini", query, limit),
             "qwen3_current_results": _search_provider(settings, "qwen3-current", query, limit),
             "qwen3_large_results": _search_provider(settings, "qwen3-large", query, limit),
             "qwen3_full_results": _search_provider(settings, "qwen3-full", query, limit),
+        }
+    if provider == "openai-all":
+        return {
+            "query": query,
+            "openai_current_results": _search_provider(settings, "openai-current", query, limit),
+            "openai_large_results": _search_provider(settings, "openai-large", query, limit),
+            "openai_full_results": _search_provider(settings, "openai-full", query, limit),
         }
     if provider == "qwen3-all":
         return {
@@ -282,14 +374,24 @@ def search(settings: Settings, query: str, provider: ProviderName = "openai", li
 
 def _search_provider(
     settings: Settings,
-    provider: Literal["openai", "gemini", "qwen3-current", "qwen3-large", "qwen3-full"],
+    provider: Literal[
+        "openai",
+        "openai-current",
+        "openai-large",
+        "openai-full",
+        "gemini",
+        "qwen3-current",
+        "qwen3-large",
+        "qwen3-full",
+    ],
     query: str,
     limit: int,
 ) -> list[dict]:
     index = LocalIndex(settings)
-    if provider == "openai":
+    if provider == "openai" or provider in OPENAI_PROFILES:
+        provider_name = _normalize_openai_provider(provider)
         embedder = OpenAIEmbedder(settings)
-        hits = index.query_collection("openai_text", embedder.embed_query(query), limit)
+        hits = index.query_collection(OPENAI_COLLECTIONS[provider_name], embedder.embed_query(query), limit)
         return _serialize_hits(hits[:limit])
     if provider in QWEN3_PROFILES:
         embedder = OllamaEmbedder(settings)
@@ -317,6 +419,8 @@ def _serialize_hits(hits: list[SearchHit]) -> list[dict]:
                 "source_path": metadata.get("source_path"),
                 "title": metadata.get("title"),
                 "modality": metadata.get("modality"),
+                "chunk_profile": metadata.get("chunk_profile"),
+                "chunk_strategy": metadata.get("chunk_strategy"),
                 "chunk_index": metadata.get("chunk_index"),
                 "slide_number": metadata.get("slide_number"),
                 "segment_index": metadata.get("segment_index"),

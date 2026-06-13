@@ -8,7 +8,10 @@ import chromadb
 from .config import Settings
 
 COLLECTIONS = {
-    "openai": ["openai_text"],
+    "openai": ["openai_current_text"],
+    "openai-current": ["openai_current_text"],
+    "openai-large": ["openai_large_text"],
+    "openai-full": ["openai_full_text"],
     "gemini": ["gemini_text", "gemini_image", "gemini_video"],
     "qwen3-current": ["qwen3_current_text"],
     "qwen3-large": ["qwen3_large_text"],

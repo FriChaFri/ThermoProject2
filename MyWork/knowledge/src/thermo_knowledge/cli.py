@@ -85,7 +85,19 @@ def build_parser() -> argparse.ArgumentParser:
     sync_parser.add_argument("--execute", action="store_true")
     sync_parser.add_argument(
         "--provider",
-        choices=("openai", "gemini", "qwen3-current", "qwen3-large", "qwen3-full", "qwen3-all", "all"),
+        choices=(
+            "openai",
+            "openai-current",
+            "openai-large",
+            "openai-full",
+            "openai-all",
+            "gemini",
+            "qwen3-current",
+            "qwen3-large",
+            "qwen3-full",
+            "qwen3-all",
+            "all",
+        ),
         default="openai",
     )
 
@@ -93,7 +105,19 @@ def build_parser() -> argparse.ArgumentParser:
     search_parser.add_argument("query")
     search_parser.add_argument(
         "--provider",
-        choices=("openai", "gemini", "qwen3-current", "qwen3-large", "qwen3-full", "qwen3-all", "all"),
+        choices=(
+            "openai",
+            "openai-current",
+            "openai-large",
+            "openai-full",
+            "openai-all",
+            "gemini",
+            "qwen3-current",
+            "qwen3-large",
+            "qwen3-full",
+            "qwen3-all",
+            "all",
+        ),
         default="openai",
     )
     search_parser.add_argument("--limit", type=int, default=5)
