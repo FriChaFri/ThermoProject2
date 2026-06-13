@@ -5,7 +5,7 @@ import json
 import mimetypes
 from pathlib import Path
 from typing import Literal
-from urllib import error, request
+from urllib import error, parse, request
 
 from openai import OpenAI
 
@@ -49,6 +49,42 @@ class OpenAIEmbedder:
             dimensions=self._settings.openai_embedding_dimensions,
         )
         return [item.embedding for item in response.data]
+
+    def embed_query(self, query: str) -> list[float]:
+        return self.embed_texts([query])[0]
+
+
+class OllamaEmbedder:
+    def __init__(self, settings: Settings) -> None:
+        self._model = settings.ollama_embedding_model
+        self._context = settings.ollama_embedding_context
+        self._url = parse.urljoin(settings.ollama_base_url.rstrip("/") + "/", "api/embed")
+
+    def embed_texts(self, texts: list[str]) -> list[list[float]]:
+        if not texts:
+            return []
+        payload = {
+            "model": self._model,
+            "input": texts,
+            "options": {"num_ctx": self._context},
+        }
+        req = request.Request(
+            self._url,
+            data=json.dumps(payload).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+        )
+        try:
+            with request.urlopen(req, timeout=600) as response:
+                data = json.loads(response.read().decode("utf-8"))
+        except error.HTTPError as exc:
+            payload = exc.read().decode("utf-8", errors="ignore")
+            raise RuntimeError(f"Ollama embedding request failed: {payload}") from exc
+        except error.URLError as exc:
+            raise RuntimeError(f"Ollama embedding request failed: {exc}") from exc
+        embeddings = data.get("embeddings")
+        if not embeddings:
+            raise RuntimeError(f"Ollama embedding response did not include embeddings: {data}")
+        return embeddings
 
     def embed_query(self, query: str) -> list[float]:
         return self.embed_texts([query])[0]

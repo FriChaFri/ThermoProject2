@@ -26,6 +26,9 @@ class Settings:
     openai_embedding_dimensions: int
     gemini_embedding_model: str
     gemini_embedding_dimensions: int
+    ollama_base_url: str
+    ollama_embedding_model: str
+    ollama_embedding_context: int
     video_segment_seconds: int
 
 
@@ -52,5 +55,8 @@ def load_settings() -> Settings:
         openai_embedding_dimensions=int(os.getenv("OPENAI_EMBEDDING_DIMENSIONS", "768")),
         gemini_embedding_model=os.getenv("GEMINI_EMBEDDING_MODEL", "gemini-embedding-2-preview"),
         gemini_embedding_dimensions=int(os.getenv("GEMINI_EMBEDDING_DIMENSIONS", "768")),
+        ollama_base_url=os.getenv("OLLAMA_BASE_URL", "http://127.0.0.1:11434"),
+        ollama_embedding_model=os.getenv("OLLAMA_EMBEDDING_MODEL", "qwen3-embedding:0.6b"),
+        ollama_embedding_context=int(os.getenv("OLLAMA_EMBEDDING_CONTEXT", "32768")),
         video_segment_seconds=int(os.getenv("THERMO_KNOWLEDGE_VIDEO_SEGMENT_SECONDS", "30")),
     )

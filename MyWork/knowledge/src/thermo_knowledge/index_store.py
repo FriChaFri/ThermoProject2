@@ -10,6 +10,9 @@ from .config import Settings
 COLLECTIONS = {
     "openai": ["openai_text"],
     "gemini": ["gemini_text", "gemini_image", "gemini_video"],
+    "qwen3-current": ["qwen3_current_text"],
+    "qwen3-large": ["qwen3_large_text"],
+    "qwen3-full": ["qwen3_full_text"],
 }
 
 

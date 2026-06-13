@@ -5,12 +5,15 @@ import json
 import re
 from dataclasses import asdict, dataclass
 from pathlib import Path
+from typing import Literal
 
 from docx import Document
 from pypdf import PdfReader
 
 from .config import Settings
 from .powerpoint import convert_pptx_to_markdown
+
+ChunkProfile = Literal["current", "large", "full"]
 
 TEXT_EXTENSIONS = {".md", ".txt"}
 SUPPORTED_EXTENSIONS = {".md", ".txt", ".vtt", ".docx", ".pdf", ".pptx"}
@@ -255,12 +258,27 @@ def chunk_text(text: str, chunk_size: int = 1400, overlap: int = 150) -> list[st
     return chunks
 
 
-def build_text_chunks(settings: Settings, manifest: list[SourceDocument]) -> list[TextChunk]:
+def chunk_text_for_profile(text: str, profile: ChunkProfile) -> list[str]:
+    if profile == "current":
+        return chunk_text(text, chunk_size=1400, overlap=150)
+    if profile == "large":
+        return chunk_text(text, chunk_size=8000, overlap=600)
+    if profile == "full":
+        cleaned = _clean_text(text).strip()
+        return [cleaned] if cleaned else []
+    raise ValueError(f"Unsupported chunk profile: {profile}")
+
+
+def build_text_chunks(
+    settings: Settings,
+    manifest: list[SourceDocument],
+    profile: ChunkProfile = "current",
+) -> list[TextChunk]:
     chunks: list[TextChunk] = []
     for item in manifest:
         path = Path(item.upload_path)
         text = path.read_text(encoding="utf-8", errors="ignore")
-        for index, chunk in enumerate(chunk_text(text), start=1):
+        for index, chunk in enumerate(chunk_text_for_profile(text, profile), start=1):
             chunks.append(
                 TextChunk(
                     relative_path=item.relative_path,

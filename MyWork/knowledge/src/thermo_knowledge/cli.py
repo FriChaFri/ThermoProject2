@@ -22,6 +22,9 @@ def cmd_doctor() -> int:
         "gemini_api_key_present": bool(settings.gemini_api_key),
         "openai_embedding_model": settings.openai_embedding_model,
         "gemini_embedding_model": settings.gemini_embedding_model,
+        "ollama_base_url": settings.ollama_base_url,
+        "ollama_embedding_model": settings.ollama_embedding_model,
+        "ollama_embedding_context": settings.ollama_embedding_context,
         "video_segment_seconds": settings.video_segment_seconds,
     }
     print(json.dumps(payload, indent=2))
@@ -80,11 +83,19 @@ def build_parser() -> argparse.ArgumentParser:
 
     sync_parser = subparsers.add_parser("sync")
     sync_parser.add_argument("--execute", action="store_true")
-    sync_parser.add_argument("--provider", choices=("openai", "gemini", "all"), default="openai")
+    sync_parser.add_argument(
+        "--provider",
+        choices=("openai", "gemini", "qwen3-current", "qwen3-large", "qwen3-full", "qwen3-all", "all"),
+        default="openai",
+    )
 
     search_parser = subparsers.add_parser("search")
     search_parser.add_argument("query")
-    search_parser.add_argument("--provider", choices=("openai", "gemini", "all"), default="openai")
+    search_parser.add_argument(
+        "--provider",
+        choices=("openai", "gemini", "qwen3-current", "qwen3-large", "qwen3-full", "qwen3-all", "all"),
+        default="openai",
+    )
     search_parser.add_argument("--limit", type=int, default=5)
     search_parser.add_argument("--compare", action="store_true")
 

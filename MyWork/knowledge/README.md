@@ -20,6 +20,25 @@ OpenAI is the default provider for this repo. Gemini support remains available i
 6. Optionally run `thermo-knowledge sync --provider gemini --execute` only if the user explicitly wants the higher-cost multimodal index.
 7. Start the MCP bridge with `thermo-knowledge mcp` once the local indexes are ready.
 
+## Local Qwen3 embedding tests
+
+Ollama-backed Qwen3 embeddings are available as local comparison indexes. They use the same prepared corpus as OpenAI, but write to separate Chroma collections so chunking strategies can be tested side by side.
+
+Use:
+
+```bash
+.venv/bin/python -m thermo_knowledge sync --provider qwen3-all --execute
+.venv/bin/python -m thermo_knowledge search "your query" --provider qwen3-all --limit 5
+```
+
+The three local variants are:
+
+- `qwen3-current` - current repo chunking, about 1,400 characters with overlap
+- `qwen3-large` - larger chunks, about 8,000 characters with overlap
+- `qwen3-full` - one embedding per prepared document, with no chunking
+
+These variants use `OLLAMA_EMBEDDING_MODEL`, defaulting to `qwen3-embedding:0.6b`, and request `OLLAMA_EMBEDDING_CONTEXT`, defaulting to `32768`.
+
 For a short beginner guide to terminal search, see `embedding_search_terminal_basics.md`.
 For a worked example of searching for warnings and mistakes, see `2026-06-13_warning-and-mistake-search-example.md`.
 
@@ -49,6 +68,9 @@ Optional settings:
 - `THERMO_KNOWLEDGE_RUNTIME_DIR` - override the generated runtime directory
 - `THERMO_KNOWLEDGE_INDEX_DIR` - override the persistent local index directory
 - `THERMO_KNOWLEDGE_VIDEO_SEGMENT_SECONDS` - override the Gemini video segment size
+- `OLLAMA_BASE_URL` - override the local Ollama server URL
+- `OLLAMA_EMBEDDING_MODEL` - override the local embedding model
+- `OLLAMA_EMBEDDING_CONTEXT` - override the requested Ollama embedding context window
 
 ## Cost notes
 
