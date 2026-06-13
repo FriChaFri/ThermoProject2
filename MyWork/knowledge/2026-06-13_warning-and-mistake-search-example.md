@@ -480,31 +480,39 @@ Commentary:
 
 Instructor or course-material warnings:
 
-- Do not blindly trust AI-generated code. Pseudocode is supposed to make the analysis steps visible before the AI writes code.
-- Do not let AI output something you cannot explain. You need to know the steps, inputs, loops, parameters, and assumptions.
-- Do not jump straight into coding. Design the analysis pipeline first.
-- Do not build the analysis before checking whether the system idea makes sense.
-- Do not leave assumptions hidden. Systems maps and pseudocode should expose assumptions, constraints, inputs, outputs, physics, and equations.
-- Do not make the report hard to grade. Rubric items and AI documentation should be easy to find and define in the report.
-- Do not forget the AI documentation. It is 10% of the grade and is due with the PDF.
-- Do not paste AI outputs into the AI log if the template only asks for prompts and summaries.
-- Do not treat workshop logs as throwaway paperwork. They are part of the engineering record.
-- Do not rely on memory later. Save diagrams, notes, assumptions, and process documentation while working.
+| Finding | Source area | Exact quote |
+|---|---|---|
+| Do not blindly trust AI-generated code. | `Information/course_materials/2026-04-02_project-2-workshop-pseudocode-planning_transcript.txt:70-79` | "prevents blind trust in AI" and "The AI might output something... totally off-kilter" |
+| Do not let AI output something you cannot explain. | `Information/course_materials/2026-03-31_project-2-workshop-systems-mapping_transcript.txt:61-66` | "You need to make sure that you, know what it's doing" |
+| Do not jump straight into coding. Design the analysis pipeline first. | `Information/course_materials/2026-03-31_project-2-workshop-systems-mapping_transcript.txt:69-72` | "before coding... you must design the pipeline initially" |
+| Do not build the analysis before checking whether the system idea makes sense. | `Information/course_materials/2026-03-31_project-2-workshop-systems-mapping_transcript.txt:69-73` | "identify if there's any key problems in your thinking or your proposed system ahead of time" |
+| Keep asking engineering questions about the system, physics, assumptions, and what improves the design. | `Information/course_materials/2026-03-31_project-2-workshop-systems-mapping_transcript.txt:67-68` | "What physics governs it? What do you want to predict? What can you change? What makes it better? Are there assumptions..." |
+| Do not leave assumptions hidden or logic unclear. | `Information/course_materials/2026-project-2-workshop-zoom-summaries.md:70-81` | "without introducing hidden assumptions or unclear logic" |
+| Make pseudocode specific enough to include inputs, constraints, loops, calculations, outputs, and plots. | `MyWork/knowledge/runtime/prepared_sources/Information/course_materials/2026_week-12_project-2-design_systems-map_pseudocode-planning-slides.md:122-141` | "Your Pseudocode must include: Inputs/constraints... Optimization loop/parameter sweep... Calculations in order... Output generation" |
+| Do not make the report hard to grade. Required items should be easy to find. | `MyWork/knowledge/runtime/prepared_sources/Information/course_materials/Project 2 Overview.md:91-98` | "These should be easy to find and define in your report" |
+| Do not forget the AI documentation. It is due with the PDF. | `MyWork/knowledge/runtime/prepared_sources/Information/course_materials/Project 2 Overview.md:76-83` | "10% of the grade is the AI use documentation" and "This will be due with the PDF" |
+| Do not paste AI outputs into the AI log if the template only asks for prompts and summaries. | `Information/course_materials/Project 2 AI Documentation.vtt:28-37` | "We do not need the output, just the prompt" |
+| Do not leave workshop logs vague. The check-in should state goals, assumptions, scope limits, and open questions. | `Information/course_materials/Project 2 Workshop Session Logs.vtt:20-33` | "the assumptions that you are making, what you are not doing... and then open questions" |
+| The technical report needs professional structure, figures, comparison/optimization, and a recommendation. | `MyWork/knowledge/runtime/prepared_sources/Information/course_materials/Project 2-1.md:7-27` | "Include an introduction, methods, results, discussion, and conclusions" and "make an engineering recommendation" |
+| For Project C, the recommendation must consider operating constraints, not only cycle performance numbers. | `MyWork/knowledge/runtime/prepared_sources/Information/course_materials/Project 2-1.md:143-172` | "Recommend the most suitable cycle based on performance metrics and operating constraints" |
 
 Project-specific warnings or mistakes flagged during the work:
 
-- Check for factual or thermodynamic mistakes.
-- Check for missing rubric items.
-- Check for hidden assumptions.
-- Check for mismatches between code outputs and report or slide claims.
-- Check for anything unfinished or unprofessional.
-- Rankine needed a clearly documented baseline if full steam-property calculations were not introduced.
-- CoolProp needed to be introduced clearly once it appeared in the analysis.
-- Baseline values needed a reasoned "plausible first pass" explanation.
-- The thermal-efficiency equation paragraph had a visual/prose issue that needed fixing.
-- Tables had too many trailing zeros and needed formatting cleanup.
-- Some report wording sounded like AI-generated prose and needed human revision.
-- The Otto versus Diesel recommendation needed visible uncertainty because the result depended on mission assumptions and integration priorities.
+| Finding | Source area | Exact quote |
+|---|---|---|
+| Check for factual or thermodynamic mistakes. | `MyWork/project_log/artifacts/2026-04-10_subagent-review-brief.md:57-63` | "factual or thermodynamic mistakes" |
+| Check for missing rubric items. | `MyWork/project_log/artifacts/2026-04-10_subagent-review-brief.md:57-63` | "missing rubric items" |
+| Check for hidden assumptions. | `MyWork/project_log/artifacts/2026-04-10_subagent-review-brief.md:57-63` | "places where assumptions are hidden rather than stated" |
+| Check for mismatches between generated outputs and written claims. | `MyWork/project_log/artifacts/2026-04-10_subagent-review-brief.md:57-63` | "mismatches between code outputs and report/slide claims" |
+| Check for unfinished or unprofessional work. | `MyWork/project_log/artifacts/2026-04-10_subagent-review-brief.md:57-63` | "anything that would make the project feel unfinished or unprofessional" |
+| Rankine needed a clearly documented baseline if full steam-property calculations were not introduced. | `MyWork/project_log/artifacts/2026-04-10_WS9-project-c-context.md:29-35` | "for Rankine, use a clearly documented simplified baseline if a full steam-property package is not introduced" |
+| CoolProp needed to be introduced clearly once it appeared in the analysis. | `MyWork/project_log/AI-prompts-log.md:169-186` | "this coolProp thing is mentioned, but not introduced" |
+| Baseline values needed a reasoned first-pass explanation. | `MyWork/project_log/AI-prompts-log.md:169-186` | "go into why the numbers were chosen as a plausible first pass" |
+| The thermal-efficiency equation paragraph had a visual/prose issue that needed fixing. | `MyWork/project_log/AI-prompts-log.md:169-184` | "the formula seems to cut off the pragraph mid sentance" |
+| Tables had too many trailing zeros and needed formatting cleanup. | `MyWork/project_log/AI-prompts-log.md:188-202` | "Many of the tables are hard to look at because of so many trailing zeros" |
+| Some report wording sounded AI-generated and needed human revision. | `MyWork/project_log/AI-prompts-log.md:177-198` | "this is classic AI slop" and "The last paragraph in the conclusion is very AI sounding" |
+| The Otto-versus-Diesel recommendation needed visible uncertainty because assumptions could change the answer. | `MyWork/project_log/AI-prompts-log.md:167-193` | "Otto and Diesel stayed close enough that assumptions about integration and mission emphasis could change the answer" |
+| The final package needed a review pass tied to reproducible outputs. | `MyWork/project_log/AI-prompts-log.md:163-165` | "kept the new report/presentation pipeline tied directly to the exported figures and tables" |
 
 ## What Was Useful And What Was Not
 
