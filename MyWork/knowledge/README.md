@@ -21,6 +21,7 @@ OpenAI is the default provider for this repo. Gemini support remains available i
 7. Start the MCP bridge with `thermo-knowledge mcp` once the local indexes are ready.
 
 For a short beginner guide to terminal search, see `embedding_search_terminal_basics.md`.
+For a worked example of searching for warnings and mistakes, see `2026-06-13_warning-and-mistake-search-example.md`.
 
 ## Intake rule
 
