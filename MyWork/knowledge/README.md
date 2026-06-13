@@ -20,6 +20,8 @@ OpenAI is the default provider for this repo. Gemini support remains available i
 6. Optionally run `thermo-knowledge sync --provider gemini --execute` only if the user explicitly wants the higher-cost multimodal index.
 7. Start the MCP bridge with `thermo-knowledge mcp` once the local indexes are ready.
 
+For a short beginner guide to terminal search, see `embedding_search_terminal_basics.md`.
+
 ## Intake rule
 
 Whenever new user material is dropped into `input/` and then sorted into `Information/` or `MyWork/`, agents should treat index refresh as part of the same task.
